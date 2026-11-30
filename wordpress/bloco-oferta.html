@@ -32,10 +32,9 @@
           <div><dt>Valor</dt><dd>Fixo, informado na proposta, antes de qualquer compromisso</dd></div>
           <div><dt>Se seguir adiante</dt><dd>O valor é abatido do projeto</dd></div>
         </dl>
-        <p class="ofr-nota">Você sai com a data em que a empresa pode voltar a licitar e o passo a passo para chegar lá.
-          E, se o seu caso não tiver chance, fica sabendo antes de gastar com o processo.</p>
-        <p class="ofr-ressalva">A reabilitação depende de decisão da autoridade que aplicou a sanção. O parecer apura se os
-          requisitos legais estão atendidos — não antecipa o resultado do pedido, e nenhum escritório sério promete isso.</p>
+        <p class="ofr-nota">Você sai com a data a partir da qual a reabilitação pode ser pedida, o que falta cumprir
+          até ela e o passo a passo do pedido. E, se o seu caso não tiver chance, fica sabendo antes de gastar
+          com o processo.</p>
       </div>
 
       <div class="ofr-form-area">
@@ -100,8 +99,9 @@
 .ofr h2.ofr-tit span{display:block;font-style:italic;color:var(--o-ouro)}
 /* Ressalva de conformidade herdada do bloco-parecer, que esta secao substituiu. Transforma a
    limitacao legal em diferencial, entao fica visivel — discreta, mas nao escondida. */
-.ofr .ofr-ressalva{margin-top:18px;font-size:.78em;line-height:1.6;color:rgba(255,255,255,.5);max-width:62ch}
-.ofr .ofr-lead{font-size:1.0625em;color:rgba(255,255,255,.78);margin-top:14px;max-width:62ch}
+/* O lead ocupa a largura da secao. Preso em 62ch, ele ficava bem mais estreito que a coluna
+   de baixo e criava uma borda esquerda desalinhada que o olho le como poluicao. */
+.ofr .ofr-lead{font-size:1.0625em;color:rgba(255,255,255,.78);margin-top:14px}
 .ofr .ofr-grade{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;margin-top:38px;align-items:start}
 .ofr h3.ofr-sub{font-family:var(--o-serif);font-weight:600;font-size:1.1875em;color:#fff}
 .ofr ol.ofr-itens{list-style:none;counter-reset:q;margin-top:20px;display:grid;gap:18px}
