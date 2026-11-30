@@ -1,0 +1,20 @@
+# Levantamento pontual sobre as bases. Nao publica nada: so baixa, conta e imprime no log.
+name: Metricas da base
+
+on:
+  push:
+    branches: [claude/metricas-base]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 metricas_base.py
