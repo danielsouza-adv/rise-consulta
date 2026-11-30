@@ -56,6 +56,7 @@
           <label class="ofr-campo"><span>Situação atual</span>
             <select name="situacao" id="ofr-situacao" required>
               <option value="" disabled selected>Selecione…</option>
+              <option value="nao_sei">Não sei qual é a minha situação</option>
               <option value="impedida">Empresa impedida de licitar</option>
               <option value="suspensa">Empresa com suspensão ativa</option>
               <option value="inidoneidade">Declaração de inidoneidade</option>
@@ -206,7 +207,8 @@
     if (d.empresa && !emp.value) emp.value = d.empresa;
     var t = (d.tipos || []).length ? d.tipos : d.tiposVencidas || [], sel = document.getElementById("ofr-situacao");
     if (!sel.value) {
-      sel.value = t.indexOf("inidoneidade") >= 0 ? "inidoneidade"
+      /* só registro com data final vencida: se ainda produz efeitos, é o que o parecer responde */
+      sel.value = !d.registros ? "nao_sei" : t.indexOf("inidoneidade") >= 0 ? "inidoneidade"
                 : t.indexOf("impedimento") >= 0 ? "impedida"
                 : t.indexOf("suspensao") >= 0 ? "suspensa" : "outro";
     }
