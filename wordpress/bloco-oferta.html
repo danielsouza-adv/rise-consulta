@@ -200,18 +200,18 @@
   /* Quem consultou na mesma página chega aqui com tudo preenchido. */
   document.addEventListener("consulta-rise:resultado", function (e) {
     var d = e.detail || {};
-    if (!d.registros) return;
+    if (!d.registros && !d.vencidas) return;
     if (digitos(d.cnpj).length === 14) cnpjEl.value = mascara(d.cnpj);
     var emp = document.getElementById("ofr-empresa");
     if (d.empresa && !emp.value) emp.value = d.empresa;
-    var t = d.tipos || [], sel = document.getElementById("ofr-situacao");
+    var t = (d.tipos || []).length ? d.tipos : d.tiposVencidas || [], sel = document.getElementById("ofr-situacao");
     if (!sel.value) {
       sel.value = t.indexOf("inidoneidade") >= 0 ? "inidoneidade"
                 : t.indexOf("impedimento") >= 0 ? "impedida"
                 : t.indexOf("suspensao") >= 0 ? "suspensa" : "outro";
     }
     document.getElementById("ofr-origem").value = "consulta-na-pagina";
-    document.getElementById("ofr-resultado").value = d.registros + " registro(s): " + t.join(", ");
+    document.getElementById("ofr-resultado").value = (d.registros || 0) + " registro(s)" + (d.vencidas ? ", " + d.vencidas + " sem baixa" : "") + ": " + t.join(", ");
     var w = document.getElementById("ofr-whatsapp");
     w.href = "https://api.whatsapp.com/send?phone=5561998780564&text=" +
       encodeURIComponent("Olá, consultei o CNPJ " + mascara(d.cnpj) + " e gostaria de pedir a análise do caso.");
