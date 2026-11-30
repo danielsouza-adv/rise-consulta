@@ -252,3 +252,25 @@ test("publicação extraordinária é chamada pelo nome, e não de sanção gen�
   assert.strictEqual(c.nome(s, c.tipo(s.c)), "Publicação extraordinária da decisão condenatória");
   assert.strictEqual(c.nome({ c: "Perdimento de bens", l: "LEI 12846" }, "outra"), "Sanção da Lei Anticorrupção");
 });
+
+test("suspensão: o alcance cita a lei do próprio registro", () => {
+  const a = (l, cat) => c.alcance({ c: cat || "Suspensão", l }, "suspensao");
+  assert.match(a("LEI 8666 - ART. 87, III"), /Lei 8\.666, art\. 87, III/);
+  assert.match(a("LEI 13303 - ART. 83, II E III"), /empresa estatal.*Lei 13\.303, art\. 83, III/);
+  for (const l of ["LEI 9433 (BA) - ART. 186", "", "LEI 8666 - ART. 87; LEI 13303 - ART. 83"]) assert.doesNotMatch(a(l), /8\.666|13\.303/);
+  assert.match(a("LEI 12846", "Suspensão/Interdição das atividades com prazo determinado"), /interdição de atividades/);
+});
+
+test("suspensão de estatal acima de 2 anos é apontada; até 2 anos, não", () => {
+  const s = (f) => ({ c: "Suspensão", i: "2026-04-10", f, l: "LEI 13303 - ART. 83, III" });
+  assert.strictEqual(c.excesso(s("2028-04-09"), "suspensao"), null);
+  assert.strictEqual(c.excesso(s("2030-04-10"), "suspensao").lei, "Lei 13.303");
+});
+
+test("impedimento: o alcance cita a Lei 14.133 só quando o registro a traz; a Lei 13.303 não é lei anterior", () => {
+  const a = (l) => c.alcance({ c: "Impedimento", l }, "impedimento");
+  assert.match(a("LEI 14133 - ART. 156, III"), /14\.133, art\. 156/);
+  assert.match(a("LEI 13303 - ART. 83, III"), /13\.303/);
+  for (const l of ["", "LEI 8666 - ART. 87, III", "LEI 9433 (BA)"]) assert.doesNotMatch(a(l), /14\.133|13\.303/);
+  assert.strictEqual(reab({ c: "Impedimento", i: "2026-03-31", f: "2028-03-31", l: "LEI 13303 - ART. 83, III" }), null);
+});

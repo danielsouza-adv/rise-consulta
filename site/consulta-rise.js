@@ -79,18 +79,19 @@
     if (/10\.?520/.test(f)) r.push("10520");
     if (/12\.?846/.test(f)) r.push("12846");
     if (/8\.?429/.test(f)) r.push("8429");
+    if (/13\.?303/.test(f)) r.push("13303");
     return r;
   }
   function lei(fund) { return leis(fund)[0] || ""; }
   /** Lei de licitação do fundamento, só quando há exatamente uma (sem ambiguidade). */
   function leiLicitacao(fund) {
-    var l = leis(fund).filter(function (x) { return x === "14133" || x === "8666" || x === "10520"; });
+    var l = leis(fund).filter(function (x) { return x === "14133" || x === "8666" || x === "10520" || x === "13303"; });
     return l.length === 1 ? l[0] : "";
   }
 
-  var NOME_LEI = { "14133": "Lei 14.133", "8666": "Lei 8.666", "10520": "Lei 10.520" };
+  var NOME_LEI = { "14133": "Lei 14.133", "8666": "Lei 8.666", "10520": "Lei 10.520", "13303": "Lei 13.303" };
   /* Prazo máximo, em anos, que a lei admite para cada sanção. */
-  var MAXIMO = { "suspensao|8666": 2, "impedimento|14133": 3, "impedimento|10520": 5, "inidoneidade|14133": 6 };
+  var MAXIMO = { "suspensao|8666": 2, "suspensao|13303": 2, "impedimento|14133": 3, "impedimento|10520": 5, "inidoneidade|14133": 6 };
 
   var NOMES = { inidoneidade: "Declaração de inidoneidade", impedimento: "Impedimento de licitar e contratar",
                 suspensao: "Suspensão", multa: "Multa ou acordo", judicial: "Proibição por decisão judicial", outra: "Sanção" };
@@ -106,9 +107,18 @@
     if (t === "inidoneidade") return "Em regra, toda a Administração Pública, de todos os entes (União, estados, DF e municípios).";
     if (t === "impedimento") {
       if (lei(s.l) === "10520") return "Sanção do pregão (Lei 10.520). O alcance é discutido; em regra, o ente que aplicou. Confirme na decisão.";
-      return "Em regra, só a Administração do ente que aplicou a sanção (Lei 14.133, art. 156, §4º). Com os demais entes, a empresa pode contratar.";
+      if (lei(s.l) === "14133") return "Em regra, só a Administração do ente que aplicou a sanção (Lei 14.133, art. 156, §4º). Com os demais entes, a empresa pode contratar.";
+      if (leiLicitacao(s.l) === "13303") return "Em regra, só a empresa estatal que aplicou a sanção (Lei 13.303, art. 83, III). Confirme na decisão.";
+      return "Em regra, só o ente ou a entidade que aplicou a sanção. Confirme na decisão.";
     }
-    if (t === "suspensao") return "Em regra, só o órgão ou a entidade que aplicou a sanção (Lei 8.666, art. 87, III).";
+    if (t === "suspensao") {
+      /* a lei do registro decide o que se cita: 4 em cada 10 suspensões são de estatais (Lei 13.303) */
+      if (/interdi/i.test(s.c || "")) return "Suspensão ou interdição de atividades. O efeito em licitações depende da decisão.";
+      var ls = leiLicitacao(s.l);
+      if (ls === "8666") return "Em regra, só o órgão ou a entidade que aplicou a sanção (Lei 8.666, art. 87, III).";
+      if (ls === "13303") return "Em regra, só a empresa estatal que aplicou a sanção (Lei 13.303, art. 83, III). Confirme na decisão.";
+      return "Em regra, só o órgão ou a entidade que aplicou a sanção. Confirme na decisão.";
+    }
     if (t === "multa") return "Multa ou acordo: por si só, não impede de licitar.";
     if (t === "judicial") return "Conforme a decisão judicial.";
     return "A confirmar na decisão.";
@@ -143,7 +153,7 @@
     }
     if (l === "10520") return { caso: "sem_regra", quando: null,
       texto: "A Lei 10.520 não traz regra própria de reabilitação; em regra, a restrição termina no fim do prazo. Vale analisar o caso." };
-    if (l !== "14133") return l ? { caso: "lei_anterior", quando: null,
+    if (l !== "14133") return l && l !== "13303" ? { caso: "lei_anterior", quando: null,
       texto: "Sanção aplicada com base em lei anterior à Lei 14.133. As regras de reabilitação são diferentes; vale analisar o caso." } : null;
 
     var j = maisAnos(ini, t === "impedimento" ? 1 : 3);
