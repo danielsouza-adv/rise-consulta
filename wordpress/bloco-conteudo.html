@@ -135,7 +135,10 @@
 #ctd-dsouza{font-family:'Lora',Georgia,serif;color:#1A2B3C;background:#fff;
   font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
 #ctd-dsouza *{box-sizing:border-box}
-#ctd-dsouza .ctd-sec{max-width:1040px;margin:0 auto;padding:56px 20px 8px}
+/* 1080 = 1040 de texto + os 20px de respiro de cada lado. Com 1040 aqui, o padding comia a
+   largura por dentro e o texto saia com 1000px, comecando 20px a direita do texto de todas as
+   outras secoes. O respiro precisa ficar fora da medida, nao dentro. */
+#ctd-dsouza .ctd-sec{max-width:1080px;margin:0 auto;padding:56px 20px 8px}
 #ctd-dsouza .ctd-sec+.ctd-sec{border-top:1px solid #E8E2D4}
 #ctd-dsouza .ctd-eyebrow{font-family:'DM Mono',ui-monospace,monospace;font-size:12.5px;font-weight:500;
   letter-spacing:.18em;text-transform:uppercase;color:#7A5C1E;margin:0 0 12px}

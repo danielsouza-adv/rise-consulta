@@ -36,7 +36,13 @@
      página às vezes reinjetam o script e atrapalham essa descoberta; com ele, não há como errar.
      Quando a página tiver o seu próprio formulário, troque data-contato por "#contato". -->
 
-<style>#consulta-rise{--rc-max:100%;--rc-size:18px}</style>
+<style>#consulta-rise{--rc-max:1140px;--rc-size:18px}</style>
 
 <!-- --rc-max faz a consulta ocupar a largura da seção (o padrão é 780px, em cartão centralizado).
-     --rc-size define o tamanho do texto. Também aceita --rc-ink, --rc-gold e --rc-font. -->
+     --rc-size define o tamanho do texto. Também aceita --rc-ink, --rc-gold e --rc-font.
+
+     1140px, e não 100%, de propósito: a seção do Elementor que recebe a consulta é 60px mais
+     larga que as demais, então com 100% o cartão ficava 30px à esquerda de todas as outras
+     seções da página. Com 1140px ele fica centralizado e sua borda coincide com o fundo da
+     seção "Depois da consulta" e com o cartão da oferta. Em telas menores o max-width não
+     restringe nada e o cartão continua ocupando a largura disponível. -->
