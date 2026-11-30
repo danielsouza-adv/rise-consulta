@@ -96,6 +96,7 @@
                 suspensao: "Suspensão", multa: "Multa ou acordo", judicial: "Proibição por decisão judicial", outra: "Sanção" };
 
   function nome(s, t) {
+    if (t === "outra" && /publica[cç][aã]o extraordin/i.test(s.c || "")) return "Publicação extraordinária da decisão condenatória";
     if (t === "outra" && lei(s.l) === "12846") return "Sanção da Lei Anticorrupção";
     return NOMES[t];
   }

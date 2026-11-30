@@ -246,3 +246,9 @@ test("o pedido de baixa não usa as palavras que o backend trata como pedido de 
   assert.match(txt, /11\.222\.333\/0001-81/);
   assert.doesNotMatch(txt, /resultado da consulta|consulta de elegibilidade/i);
 });
+
+test("publicação extraordinária é chamada pelo nome, e não de sanção genérica", () => {
+  const s = { c: "Publicação extraordinária da decisão condenatória", l: "LEI 12846 - ART. 6º, II" };
+  assert.strictEqual(c.nome(s, c.tipo(s.c)), "Publicação extraordinária da decisão condenatória");
+  assert.strictEqual(c.nome({ c: "Perdimento de bens", l: "LEI 12846" }, "outra"), "Sanção da Lei Anticorrupção");
+});
