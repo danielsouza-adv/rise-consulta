@@ -214,3 +214,35 @@ test("pedido do resultado pelo WhatsApp leva o CNPJ na mensagem, que é o que o 
   assert.ok(link.startsWith("https://wa.me/5561999999999?text="));
   assert.strictEqual(decodeURIComponent(link.split("?text=")[1]), "Quero receber o resultado da consulta do CNPJ 11.222.333/0001-81");
 });
+
+test("data final vencida sem baixa: aviso próprio, sem dizer que não há sanção nem que a empresa está livre", () => {
+  const v = [{ c: "Declaração de Inidoneidade sem prazo determinado", f: "2025-03-14", o: "Órgão" }];
+  const ver = c.veredito([], v), a = c.avisoBaixa(v, false);
+  assert.strictEqual(ver.c, "n");
+  assert.strictEqual(ver.t, "O cadastro diz que acabou. O registro continua lá.");
+  assert.match(ver.d, /foi 14\/03\/2025\. Mesmo assim, ela segue registrada/);
+  const tudo = Object.values(a).join(" ") + ver.t + ver.d;
+  assert.doesNotMatch(tudo, /Nenhuma sanção|não impede|está livre|finalizada/);
+  assert.match(a.parecer, /Parecer de Elegibilidade.*pedido de baixa/);
+});
+
+test("com sanção vigente, o veredito continua sendo o dela e o aviso vem como complemento", () => {
+  const s = [{ c: "Suspensão", i: "2026-01-01", f: "2027-01-01", l: "Lei 8.666" }], v = [{ c: "Suspensão", f: "2025-01-01" }, { c: "Impedimento", f: "2026-02-02" }];
+  assert.match(c.veredito(s, v).t, /Há sanção vigente/);
+  assert.match(c.avisoBaixa(v, true).titulo, /^Além disso/);
+  assert.match(c.avisoBaixa(v, true).fato, /São 2 sanções.*em 02\/02\/2026/);
+  assert.strictEqual(c.resumo(s), "");
+});
+
+test("sem registro vencido nada muda", () => {
+  assert.strictEqual(c.avisoBaixa([], false), null);
+  assert.strictEqual(c.avisoBaixa(undefined, true), null);
+  assert.match(c.veredito([]).t, /Nenhuma sanção vigente/);
+  assert.match(c.veredito([], []).t, /Nenhuma sanção vigente/);
+});
+
+test("o pedido de baixa não usa as palavras que o backend trata como pedido de resultado", () => {
+  const txt = decodeURIComponent(c.linkBaixa("5561999999999", "11222333000181"));
+  assert.match(txt, /11\.222\.333\/0001-81/);
+  assert.doesNotMatch(txt, /resultado da consulta|consulta de elegibilidade/i);
+});

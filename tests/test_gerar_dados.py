@@ -26,7 +26,7 @@ class TestGerar(unittest.TestCase):
             z.writestr("x.csv", buf.getvalue().encode("cp1252"))
         return p
 
-    def test_gera_por_prefixo_sem_pessoa_fisica_nem_vencidas(self):
+    def test_gera_por_prefixo_sem_pessoa_fisica(self):
         ceis = self.zipar("c.zip", [
             ["CEIS", "J", "11.222.333/0001-81", "ALFA LTDA", "ALFA LTDA", "Suspensão", "01/01/2026", "01/01/2027",
              "02/01/2026", "Prefeitura", "SP", "MUNICIPAL", "Lei 8.666", "", "P-1"],
@@ -42,6 +42,7 @@ class TestGerar(unittest.TestCase):
         self.assertEqual(len(arquivos), 101)                     # 00..99 + meta.json
         d11 = json.load(open(os.path.join(saida, "11.json"), encoding="utf-8"))
         self.assertEqual(len(d11["11222333000181"]["s"]), 1)       # só a vigente
+        self.assertEqual([v["f"] for v in d11["11222333000181"]["v"]], ["2024-01-01"])   # a vencida, à parte
         d45 = json.load(open(os.path.join(saida, "45.json"), encoding="utf-8"))
         self.assertEqual(d45["45111333000126"]["s"][0]["m"], "150000,00")
         tudo = "".join(open(os.path.join(saida, a), encoding="utf-8").read() for a in arquivos)
@@ -51,6 +52,28 @@ class TestGerar(unittest.TestCase):
         self.assertEqual((meta["empresas"], meta["sancoes"]), (2, 2))
         self.assertEqual(d11["11222333000181"]["s"][0]["n"], "P-1")   # número do processo vai para a página
         self.assertNotIn("n", d45["45111333000126"]["s"][0])          # sem processo, sem chave
+
+    def test_vencida_sem_baixa_vai_separada_e_nao_conta_como_vigente(self):
+        def linha(cat, fim, base="CEIS", doc="11.222.333/0001-81"):
+            return [base, "J", doc, "ALFA LTDA", "ALFA LTDA", cat, "01/01/2023", fim, "02/01/2023", "Prefeitura", "SP",
+                    "MUNICIPAL", "Lei 8.666", "", "P-1"]
+        ceis = self.zipar("c.zip", [
+            linha("Declaração de Inidoneidade sem prazo determinado", "01/01/2025"),
+            linha("Impedimento/proibição de contratar com prazo determinado", "02/02/2026"),
+            linha("Impedimento/proibição de contratar com prazo determinado", "02/02/2026"),          # repetida
+            linha("Suspensão", "10/11/2026", doc="45.111.333/0001-26"),                               # termina hoje: vigente
+            linha("Outra coisa", "01/01/2025", doc="33.000.167/0001-01")])                            # não restringe
+        cnep = self.zipar("n.zip", [linha("Multa", "01/01/2025", "CNEP"),
+                                    linha("Suspensão", "01/01/2025", "CNEP", "33.000.167/0001-01")])  # CNEP fica fora
+        saida = os.path.join(self.d, "dados")
+        meta = g.gerar({"CEIS": g.ler_zip_ou_csv(ceis), "CNEP": g.ler_zip_ou_csv(cnep)}, saida, g.date(2026, 11, 10), {})
+        ler = lambda p: json.load(open(os.path.join(saida, p + ".json"), encoding="utf-8"))
+        emp = ler("11")["11222333000181"]
+        self.assertEqual(emp["s"], [])
+        self.assertEqual(sorted(v["f"] for v in emp["v"]), ["2025-01-01", "2026-02-02"])
+        self.assertNotIn("v", ler("45")["45111333000126"])
+        self.assertEqual(ler("33"), {})
+        self.assertEqual((meta["empresas"], meta["sancoes"], meta["vencidas_sem_baixa"]), (1, 1, 2))
 
     def test_processos_diferentes_nao_sao_fundidos_e_iguais_sao(self):
         linha = ["CEIS", "J", "11.222.333/0001-81", "ALFA LTDA", "ALFA LTDA", "Impedimento", "31/03/2026", "31/03/2029",

@@ -178,8 +178,39 @@
     return "Sem data final informada";
   }
 
-  function veredito(lista) {
+  /**
+   * Registros cuja data final já passou e que continuam no cadastro (campo "v" dos dados). O mesmo aviso
+   * serve a todos: o fato é a data vencida sem baixa; se a sanção ainda produz efeitos, só o ato diz.
+   * Devolve null ou {titulo, fato, pergunta, parecer, curto}, em texto puro.
+   */
+  function avisoBaixa(vencidas, temVigente) {
+    var v = vencidas || [], ultima = null;
+    if (!v.length) return null;
+    v.forEach(function (s) { var f = data(s.f); if (f && (!ultima || f > ultima)) ultima = f; });
+    var um = v.length === 1, quando = ultima ? br(ultima) : "";
+    return {
+      titulo: (temVigente ? "Além disso, há registro que o cadastro diz que acabou. E ele continua lá."
+        : "O cadastro diz que acabou. O registro continua lá."),
+      fato: (um ? "A data final desta sanção, segundo o próprio cadastro, foi " + quando + ". Mesmo assim, ela segue registrada."
+        : "São " + v.length + " sanções com data final já vencida, segundo o próprio cadastro (a mais recente, em " + quando + "). Mesmo assim, elas seguem registradas.") +
+        " A baixa cabe ao órgão que aplicou a sanção, e o registro permanece visível para quem consulta o CNPJ da sua empresa.",
+      pergunta: um ? "É só uma baixa esquecida ou a sanção ainda produz efeitos?" : "São só baixas esquecidas ou alguma sanção ainda produz efeitos?",
+      resposta: "A resposta está no ato punitivo e no processo, não no cadastro.",
+      parecer: "O Parecer de Elegibilidade responde por escrito: se a sanção ainda vale, onde a empresa pode licitar e o que pedir, a qual órgão. " +
+        "Com ele em mãos, orientamos a sua empresa no pedido de baixa ou conduzimos o pedido por você.",
+      curto: "O Parecer de Elegibilidade responde isso por escrito, e o escritório orienta ou conduz o pedido de baixa."
+    };
+  }
+
+  /** Link do WhatsApp para quem quer regularizar o registro. Sem as palavras do pedido de resultado: quem responde é o atendimento. */
+  function linkBaixa(whats, cnpj) {
+    return "https://wa.me/" + whats + "?text=" + encodeURIComponent("Olá! Quero regularizar o registro do CNPJ " + mascara(cnpj) + " que continua no CEIS.");
+  }
+
+  function veredito(lista, vencidas) {
     var ts = lista.map(function (s) { return tipo(s.c); });
+    var baixa = lista.length ? null : avisoBaixa(vencidas, false);
+    if (baixa) return { c: "n", t: baixa.titulo, d: baixa.fato };
     if (!lista.length) return { c: "g", t: "Nenhuma sanção vigente no CEIS ou no CNEP para este CNPJ.",
       d: "Isso não cobre outros cadastros, como a lista de inidôneos do TCU, o SICAF ou cadastros estaduais." };
     if (ts.indexOf("inidoneidade") >= 0) return { c: "r", t: "Há declaração de inidoneidade vigente.",
@@ -284,7 +315,7 @@
     return j.success === true || j.status === "mail_sent";
   }
 
-  var API = { destinoCaptura: destinoCaptura, destinoApi: destinoApi, linkWhatsResultado: linkWhatsResultado, enviouOk: enviouOk, origem: origem, baseDeScript: baseDeScript, proximaJanela: proximaJanela, marcoDeAviso: marcoDeAviso, cnpjValido: cnpjValido, mascara: mascara, moeda: moeda, frase: frase, tipo: tipo, leis: leis, lei: lei,
+  var API = { destinoCaptura: destinoCaptura, destinoApi: destinoApi, linkWhatsResultado: linkWhatsResultado, enviouOk: enviouOk, origem: origem, baseDeScript: baseDeScript, proximaJanela: proximaJanela, marcoDeAviso: marcoDeAviso, avisoBaixa: avisoBaixa, linkBaixa: linkBaixa, cnpjValido: cnpjValido, mascara: mascara, moeda: moeda, frase: frase, tipo: tipo, leis: leis, lei: lei,
               leiLicitacao: leiLicitacao, nome: nome, alcance: alcance, excesso: excesso, reabilitacao: reabilitacao,
               linhaDoTempo: linhaDoTempo, prazo: prazo, linkContato: linkContato, veredito: veredito, resumo: resumo, data: data };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
@@ -379,6 +410,7 @@
     ".rc-carga{color:var(--rc-mut)}",
     ".rc-ver{padding:16px 18px;border-left:4px solid;border-radius:0 4px 4px 0}",
     ".rc-ver.r{background:var(--rc-redbg);border-color:var(--rc-red)}.rc-ver.y{background:var(--rc-yelbg);border-color:#c08a12}.rc-ver.g{background:var(--rc-grnbg);border-color:var(--rc-grn)}",
+    ".rc-ver.n{background:var(--rc-wash);border-color:var(--rc-gold)}.rc-ver.n strong{color:var(--rc-ink)}",
     ".rc-ver strong{display:block;font-family:var(--rc-serif);font-weight:600;font-size:1.25em;line-height:1.3}",
     ".rc-ver.r strong{color:var(--rc-red)}.rc-ver.y strong{color:var(--rc-yel)}.rc-ver.g strong{color:var(--rc-grn)}",
     ".rc-ver span{display:block;margin-top:4px;font-size:0.938em;max-width:82ch}",
@@ -419,6 +451,15 @@
     ".rc-cta{margin:26px -32px 0;padding:26px 32px;background:var(--rc-ink);color:#fff;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}",
     ".rc-cta p{flex:1 1 280px;font-family:var(--rc-serif);font-weight:600;font-size:1.188em;line-height:1.35;color:#fff}",
     ".rc-cta .rc-acoes{display:flex;gap:10px;flex-wrap:wrap}",
+    /* data final vencida e registro sem baixa */
+    ".rc-baixa{margin-top:24px;padding:24px;border:1px solid var(--rc-gold);border-top:3px solid var(--rc-gold);background:#fff}",
+    ".rc-baixa > strong{display:block;font-family:var(--rc-serif);font-weight:600;font-size:1.25em;line-height:1.3;color:var(--rc-ink)}",
+    ".rc-baixa > p{margin-top:10px;max-width:82ch}",
+    ".rc-baixa ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rc-line)}",
+    ".rc-baixa li{padding:10px 0;border-bottom:1px solid var(--rc-line);font-size:0.938em}",
+    ".rc-baixa ul:first-child{margin-top:0;border-top:0}.rc-baixa ul:first-child li:first-child{padding-top:0}",
+    ".rc-baixa b{font-family:var(--rc-serif);font-weight:600;color:var(--rc-ink);word-spacing:normal}.rc-baixa li span{display:block;color:var(--rc-mut)}",
+    ".rc-baixa .rc-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}",
     /* captura: aparece depois do resultado, em tom de papel, para não competir com a chamada */
     ".rc-cap{margin-top:22px;padding:22px 24px;background:var(--rc-wash);border-top:3px solid var(--rc-gold)}",
     ".rc-cap strong{display:block;font-family:var(--rc-serif);font-weight:600;font-size:1.188em;color:var(--rc-ink);line-height:1.3}",
@@ -442,7 +483,7 @@
     "@media (max-width:560px){.rc{margin:20px auto}.rc-topo{padding:24px 20px 22px}.rc h3.rc-tit{font-size:1.438em}.rc-res{padding:22px 20px 4px}",
     ".rc-cap{padding:20px}.rc-cap-campos{grid-template-columns:1fr}",
     ".rc-dl{grid-template-columns:1fr;gap:2px}.rc-dl dt{margin-top:8px;font-size:0.812em}.rc-cta{margin:22px -20px 0;padding:22px 20px}.rc-aviso{padding:16px 20px 20px}",
-    ".rc-btn{flex:1 1 auto}.rc-cta .rc-acoes{width:100%}}",
+    ".rc-btn{flex:1 1 auto}.rc-cta .rc-acoes{width:100%}.rc-baixa{padding:20px}}",
     "@media (prefers-reduced-motion:reduce){.rc-btn{transition:none}}",
 
     /* Blindagem: temas de site (Elementor e afins) estilizam button e input por conta própria.
@@ -453,6 +494,7 @@
     ".rc .rc-btn:hover{background:#e8cc7a;border-color:#e8cc7a;color:var(--rc-ink)}",
     ".rc .rc-btn.rc-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}",
     ".rc .rc-btn.rc-sec:hover{background:transparent;color:#fff;border-color:#fff}",
+    ".rc .rc-baixa .rc-btn.rc-sec,.rc .rc-baixa .rc-btn.rc-sec:hover{background:transparent;color:var(--rc-ink);border-color:var(--rc-ink)}",
     ".rc .rc-form input{font-family:inherit;font-size:1.125em;background:#fff;color:var(--rc-ink);",
     "border:1px solid transparent;border-radius:4px;box-shadow:none;height:auto;line-height:normal;margin:0}",
     ".rc .rc-aviso a,.rc .rc-nota a,.rc .rc-alerta a{color:var(--rc-goldtx)}",
@@ -494,8 +536,24 @@
     return h + '</div>';
   }
 
+  /* Um aviso só para todos os registros vencidos. Com sanção vigente, vem depois dela e traz o próprio título. */
+  function htmlBaixa(vencidas, temVigente, links) {
+    var a = avisoBaixa(vencidas, temVigente);
+    if (!a) return "";
+    return '<div class="rc-baixa">' + (temVigente ? '<strong>' + esc(a.titulo) + '</strong><p>' + esc(a.fato) + '</p>' : "") +
+      '<ul>' + vencidas.map(function (s) {
+        return '<li><b>' + esc(nome(s, tipo(s.c))) + '</b> · data final ' + esc(br(data(s.f))) + '<span>' + esc(s.o) + (s.u ? " (" + esc(s.u) + ")" : "") +
+          (s.n ? " · processo " + esc(s.n) : "") + '</span></li>';
+      }).join("") + '</ul>' +
+      '<p><b>' + esc(a.pergunta) + '</b> ' + esc(a.resposta) + '</p><p>' + esc(a.parecer) + '</p>' +
+      '<div class="rc-acoes"><a class="rc-btn" data-baixa="' + (links.whats ? "whatsapp" : "contato") + '" href="' + esc(links.whats || links.contato) + '"' +
+      (links.whats ? ' target="_blank" rel="noopener"' : "") + '>Quero regularizar meu registro</a>' +
+      '<a class="rc-btn rc-sec" data-baixa="parecer" href="' + esc(links.parecer) + '">Conhecer o parecer</a></div></div>';
+  }
+
   function montar(raiz) {
     var contato = raiz.getAttribute("data-contato") || "https://rise.dssouza.com/";
+    var parecer = raiz.getAttribute("data-parecer") || contato;       /* destino de "Conhecer o parecer" */
     var whats = digitos(raiz.getAttribute("data-whatsapp"));
     var titulo = raiz.getAttribute("data-titulo") || "Consulta de elegibilidade para licitações";
     var captura = destinoCaptura(raiz.getAttribute("data-captura"));  /* nulo = sem formulário de captura */
@@ -555,12 +613,14 @@
 
     function mostrar(c, emp) {
       var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-      var lista = emp ? emp.s : [];
-      var v = veredito(lista), rs = resumo(lista);
-      evento("consulta_elegibilidade", { resultado: lista.length ? "com_sancao" : "sem_sancao" });
+      var lista = emp ? emp.s : [], vencidas = (emp && emp.v) || [];
+      var v = veredito(lista, vencidas), rs = resumo(lista);
+      evento("consulta_elegibilidade", { resultado: lista.length ? "com_sancao" : vencidas.length ? "sem_baixa" : "sem_sancao" });
+      if (vencidas.length) evento("aviso_baixa_exibido", { vigente: lista.length ? 1 : 0 });
       var h = '<div class="rc-ver ' + v.c + '"><strong>' + esc(v.t) + '</strong><span>' + esc(v.d) + '</span></div>';
       if (emp) h += '<div class="rc-emp"><b>' + esc(emp.n) + '</b><span>CNPJ ' + esc(mascara(c)) + '</span>' + (rs ? '<em>' + esc(rs) + '</em>' : "") + '</div>';
       lista.forEach(function (s) { h += htmlRegistro(s, hoje); });
+      h += htmlBaixa(vencidas, lista.length > 0, { whats: whats ? linkBaixa(whats, c) : "", contato: linkContato(contato, c), parecer: linkContato(parecer, c) });
       if (lista.length) {
         var url = linkContato(contato, c);
         h += '<div class="rc-cta"><p>O que estes registros significam para os seus contratos, e qual o caminho para voltar a licitar.</p>' +
@@ -570,7 +630,7 @@
           '</div></div>';
       }
       var marco = marcoDeAviso(lista, hoje);
-      if (temForm && lista.length) {
+      if (temForm && (lista.length || vencidas.length)) {
         h += '<form class="rc-cap"><strong>' + (whatsRes ? 'Receba este resultado' : 'Receba este resultado por e-mail') + '</strong>' +
           (whatsRes
             ? '<p>No WhatsApp, o resumo das sanções e as datas chegam na hora, para você guardar ou mostrar ao seu contador.</p>' +
@@ -608,7 +668,7 @@
           whatsapp: form.whatsapp.value,
           cnpj: mascara(c),
           empresa: emp ? emp.n : "",
-          resultado: (rs || v.t) + " (" + lista.length + " registro(s))",
+          resultado: (rs || v.t) + " (" + lista.length + " registro(s)" + (vencidas.length ? ", " + vencidas.length + " sem baixa" : "") + ")",
           avisar_em: avisar ? br(marco.quando) : "não",
           motivo_aviso: avisar ? (marco.motivo === "janela" ? "janela de reabilitação" : "fim da sanção") : "—",
           aceita_conteudo: form.conteudo.checked ? "sim" : "não",
@@ -654,9 +714,17 @@
       });
       /* A página que hospeda a consulta pode ouvir o resultado (por exemplo, para preencher o formulário). */
       try { document.dispatchEvent(new CustomEvent("consulta-rise:resultado", { detail: { cnpj: c, empresa: emp ? emp.n : "",
-        registros: lista.length, tipos: lista.map(function (s) { return tipo(s.c); }) } })); } catch (e) {}
+        registros: lista.length, tipos: lista.map(function (s) { return tipo(s.c); }),
+        vencidas: vencidas.length, tiposVencidas: vencidas.map(function (s) { return tipo(s.c); }) } })); } catch (e) {}
       var wr = res.querySelector(".rc-cap-whats");
       if (wr) wr.addEventListener("click", function () { evento("clique_whatsapp_resultado", {}); });
+      Array.prototype.forEach.call(res.querySelectorAll("[data-baixa]"), function (a) {
+        a.addEventListener("click", function () {
+          var canal = a.getAttribute("data-baixa");
+          evento("clique_baixa", { canal: canal });
+          if (canal === "whatsapp") evento("clique_contato_consulta", { canal: "whatsapp" });   /* a conversão do Ads é esta */
+        });
+      });
       Array.prototype.forEach.call(res.querySelectorAll(".rc-cta a"), function (a) {
         a.addEventListener("click", function () { evento("clique_contato_consulta", { canal: a.classList.contains("rc-cta-whats") ? "whatsapp" : "formulario" }); });
       });

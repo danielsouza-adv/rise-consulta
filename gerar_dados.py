@@ -27,7 +27,7 @@ import zipfile
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO = "1.1.0"
+VERSAO = "1.2.0"
 URLS = (
     "https://portaldatransparencia.gov.br/download-de-dados/{base}/{data}",
     "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/{base}/{data}_{BASE}.zip",
@@ -103,6 +103,12 @@ def normalizar(row):
     return {campo: next((por[n] for n in nomes if por.get(n)), "") for campo, nomes in CAMPOS.items()}
 
 
+def restringe(categoria):
+    """Sanção que restringe licitar ou contratar (multa e publicação, não)."""
+    c = chave(categoria)
+    return any(x in c for x in ("IMPEDIMENTO", "PROIBICAODECONTRATAR", "SUSPENS", "INIDON"))
+
+
 def gerar(registros_por_base, saida, hoje, origem, data_base=None):
     """registros_por_base: {"CEIS": [rows], "CNEP": [rows]} -> grava XX.json e meta.json.
 
@@ -110,7 +116,7 @@ def gerar(registros_por_base, saida, hoje, origem, data_base=None):
     como "base de"; sem isso, usa `hoje`.
     """
     por_prefixo = defaultdict(dict)
-    total_sancoes = 0
+    total_sancoes = total_vencidas = 0
     for base, rows in registros_por_base.items():
         for row in rows:
             r = normalizar(row)
@@ -119,6 +125,18 @@ def gerar(registros_por_base, saida, hoje, origem, data_base=None):
                 continue                                   # pessoa física nunca entra na consulta
             fim = iso(r["fim"])
             if fim and fim < hoje.isoformat():
+                # Data final vencida e registro ainda no cadastro: vai em "v", separado, nunca em "s".
+                # "s" é só o que está vigente, e é dela que saem veredito, prazos e lembretes.
+                if base != "CEIS" or not restringe(r["categoria"]):
+                    continue
+                empresa = por_prefixo[doc[:2]].setdefault(doc, {"n": r["nome"], "s": []})
+                v = {"b": base, "c": r["categoria"], "o": r["orgao"], "u": r["uf_orgao"], "i": iso(r["inicio"]),
+                     "f": fim, "l": r["fundamentacao"]}
+                if r["processo"]:
+                    v["n"] = r["processo"]
+                if v not in empresa.setdefault("v", []):
+                    empresa["v"].append(v)
+                    total_vencidas += 1
                 continue
             empresa = por_prefixo[doc[:2]].setdefault(doc, {"n": r["nome"], "s": []})
             s = {"b": base, "c": r["categoria"], "o": r["orgao"], "u": r["uf_orgao"], "e": r["esfera"],
@@ -140,7 +158,8 @@ def gerar(registros_por_base, saida, hoje, origem, data_base=None):
             json.dump(por_prefixo.get(prefixo, {}), f, ensure_ascii=False, separators=(",", ":"))
     meta = {"atualizado_em": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "data_referencia": hoje.isoformat(), "data_base": data_base or hoje.isoformat(), "origem": origem,
-            "empresas": sum(len(v) for v in por_prefixo.values()), "sancoes": total_sancoes, "versao": VERSAO}
+            "empresas": sum(1 for v in por_prefixo.values() for e in v.values() if e["s"]), "sancoes": total_sancoes,
+            "vencidas_sem_baixa": total_vencidas, "versao": VERSAO}
     with open(os.path.join(saida, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     return meta
