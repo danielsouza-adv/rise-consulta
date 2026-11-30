@@ -9,8 +9,10 @@
   <div class="ofr-caixa">
 
     <p class="ofr-olho">Parecer de Elegibilidade</p>
-    <h2 class="ofr-tit">Em cinco dias, você sabe se a sua empresa pode voltar a licitar antes do prazo.</h2>
-    <p class="ofr-lead">A consulta acima mostra o registro. O parecer lê o ato punitivo e o processo, e entrega por
+    <h2 class="ofr-tit">A sanção tem data para acabar.
+      <span>A espera não precisa durar tanto.</span></h2>
+    <p class="ofr-lead">Em cinco dias você sabe se a sua empresa pode voltar a licitar antes do prazo.
+      A consulta acima mostra o registro; o parecer lê o ato punitivo e o processo, e entrega por
       escrito o caminho para a empresa voltar a vender ao setor público.</p>
 
     <div class="ofr-grade">
@@ -19,18 +21,21 @@
         <ol class="ofr-itens">
           <li><span><b>Onde a empresa já pode licitar hoje.</b> O alcance real de cada sanção, por ente e por órgão.</span></li>
           <li><span><b>Quando a reabilitação pode ser pedida.</b> A data, a autoridade competente e o rito.</span></li>
-          <li><span><b>O que falta cumprir.</b> Reparação do dano, multa, condições do ato e, quando a lei exige, programa de integridade.</span></li>
-          <li><span><b>Se a sanção pode ser reduzida ou revista.</b> Prazo acima do máximo legal, alcance indevido, registro desatualizado.</span></li>
+          <li><span><b>O que falta cumprir.</b> Reparação do dano, multa, condições do ato e, quando a lei exige, programa de integridade — com os documentos a obter e onde obtê-los.</span></li>
+          <li><span><b>Se a sanção pode ser reduzida, revista ou ter o registro baixado.</b> Prazo acima do máximo legal, alcance indevido, e registro que continua no cadastro depois de a sanção acabar.</span></li>
           <li><span><b>Se vale a pena, e quanto custa o caminho.</b> Viabilidade, cronograma e proposta fechada para as etapas seguintes.</span></li>
         </ol>
         <dl class="ofr-termos">
           <div><dt>Prazo</dt><dd>5 dias úteis após o envio dos documentos</dd></div>
+          <div><dt>O que você envia</dt><dd>O ato punitivo e, se tiver, o processo administrativo. Não tendo, o parecer indica onde obter</dd></div>
           <div><dt>Formato</dt><dd>Parecer assinado e reunião de apresentação</dd></div>
           <div><dt>Valor</dt><dd>Fixo, informado na proposta, antes de qualquer compromisso</dd></div>
           <div><dt>Se seguir adiante</dt><dd>O valor é abatido do projeto</dd></div>
         </dl>
         <p class="ofr-nota">Você sai com a data em que a empresa pode voltar a licitar e o passo a passo para chegar lá.
           E, se o seu caso não tiver chance, fica sabendo antes de gastar com o processo.</p>
+        <p class="ofr-ressalva">A reabilitação depende de decisão da autoridade que aplicou a sanção. O parecer apura se os
+          requisitos legais estão atendidos — não antecipa o resultado do pedido, e nenhum escritório sério promete isso.</p>
       </div>
 
       <div class="ofr-form-area">
@@ -92,6 +97,10 @@
 .ofr .ofr-caixa{padding:46px 48px 34px}
 .ofr .ofr-olho{font-size:.8125em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--o-ouro)}
 .ofr h2.ofr-tit{font-family:var(--o-serif);font-weight:600;font-size:1.75em;line-height:1.22;color:#fff;margin-top:14px}
+.ofr h2.ofr-tit span{display:block;font-style:italic;color:var(--o-ouro)}
+/* Ressalva de conformidade herdada do bloco-parecer, que esta secao substituiu. Transforma a
+   limitacao legal em diferencial, entao fica visivel — discreta, mas nao escondida. */
+.ofr .ofr-ressalva{margin-top:18px;font-size:.78em;line-height:1.6;color:rgba(255,255,255,.5);max-width:62ch}
 .ofr .ofr-lead{font-size:1.0625em;color:rgba(255,255,255,.78);margin-top:14px;max-width:62ch}
 .ofr .ofr-grade{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;margin-top:38px;align-items:start}
 .ofr h3.ofr-sub{font-family:var(--o-serif);font-weight:600;font-size:1.1875em;color:#fff}
