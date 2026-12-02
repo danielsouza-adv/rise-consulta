@@ -18,3 +18,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 metricas_base.py
+      - run: python3 metricas_leis.py
