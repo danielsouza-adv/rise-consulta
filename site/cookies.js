@@ -45,7 +45,7 @@
   }
   var pixelCarregado = false;
 
-  function aplicar(e) {
+  function aplicar(e, origem) {
     var a = e === "aceito" ? "granted" : "denied";
     gtag("consent", "update", { ad_storage: a, ad_user_data: a, ad_personalization: a });
     gtag("set", "ads_data_redaction", a !== "granted");
@@ -56,7 +56,7 @@
       s.src = "https://connect.facebook.net/en_US/fbevents.js";
       document.head.appendChild(s);
     }
-    try { window.dataLayer.push({ event: "cookies_escolha", cookies_anuncios: a }); } catch (x) {}
+    try { window.dataLayer.push({ event: "cookies_escolha", cookies_anuncios: a, cookies_origem: origem || "memoria" }); } catch (x) {}
   }
 
   // O tema do site usa !important em button/p/a; por isso todas as regras do aviso também levam !important.
@@ -91,7 +91,10 @@
 
   var caixa = null;
   function fechar() { if (caixa && caixa.parentNode) caixa.parentNode.removeChild(caixa); caixa = null; }
-  function escolher(e) { gravar(e); aplicar(e); fechar(); }
+  /* Para o GA4 (medição, sempre ativa): quantos viram o aviso e quantos aceitaram ou recusaram.
+     Só o clique conta como escolha; a escolha guardada, aplicada a cada página, não. */
+  function medir(nome) { try { gtag("event", nome, { pagina: location.pathname }); } catch (x) {} }
+  function escolher(e) { gravar(e); aplicar(e, "clique"); fechar(); medir(e === "aceito" ? "cookies_aceitou" : "cookies_recusou"); }
 
   function abrir() {
     if (caixa) return;
@@ -125,7 +128,7 @@
   window.dsouzaCookies = { abrir: abrir, estado: ler };
 
   var atual = ler();
-  if (atual) aplicar(atual);
-  else if (document.body) abrir();
-  else document.addEventListener("DOMContentLoaded", abrir);
+  if (atual) aplicar(atual, "memoria");
+  else if (document.body) { abrir(); medir("cookies_aviso_exibido"); }
+  else document.addEventListener("DOMContentLoaded", function () { abrir(); medir("cookies_aviso_exibido"); });
 })();
