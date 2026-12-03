@@ -9,10 +9,12 @@
  * - Posição: rodapé no computador, TOPO em telas até 820px. No celular o rodapé é onde ficam os
  *   controles que convertem (o botão "Consultar" no site, a barra fixa na LP), e o aviso os cobria.
  *
- * Uso: <script src=".../cookies.js?v=2" data-pixel="ID_DO_PIXEL" data-politica="URL" defer></script>
- * ATENÇÃO: ao mudar este arquivo, suba o ?v= em TODOS os pontos que o carregam — hoje
- * wordpress/cookies-cabecalho.html (danielssouza.com) e rise-lp/index.html (rise.dssouza.com).
- * Sem isso o GitHub Pages continua servindo a versão em cache.
+ * Uso: <script src=".../cookies.js" data-pixel="ID_DO_PIXEL" data-politica="URL" defer></script>
+ *
+ * SEM "?v=" de propósito. Em 27/11/2026 um deploy do Pages falhou sem avisar: o navegador pediu
+ * a versão nova, recebeu o arquivo ANTIGO e o guardou em cache sob o endereço novo, e a correção
+ * ficou invisível. Além disso, cada mudança aqui obrigava a recolar o bloco no WordPress.
+ * Sem query, o Pages serve com cache de cerca de 10 minutos e a mudança chega sozinha.
  */
 (function () {
   if (window.dsouzaCookies) return;
