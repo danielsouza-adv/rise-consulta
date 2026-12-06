@@ -274,3 +274,26 @@ test("impedimento: o alcance cita a Lei 14.133 só quando o registro a traz; a L
   for (const l of ["", "LEI 8666 - ART. 87, III", "LEI 9433 (BA)"]) assert.doesNotMatch(a(l), /14\.133|13\.303/);
   assert.strictEqual(reab({ c: "Impedimento", i: "2026-03-31", f: "2028-03-31", l: "LEI 13303 - ART. 83, III" }), null);
 });
+
+test("eventos: GA4 recebe todos; Pixel só resultado, captura e contato, sem CNPJ", () => {
+  const ga = [], fb = [];
+  globalThis.gtag = (...a) => ga.push(a);
+  globalThis.fbq = (...a) => fb.push(a);
+  try {
+    c.evento("consulta_elegibilidade", { resultado: "com_sancao" });
+    c.evento("captura_consulta", { avisar: 1 });
+    c.evento("clique_contato_consulta", { canal: "whatsapp" });
+    c.evento("clique_baixa", { canal: "whatsapp" });
+    assert.strictEqual(ga.length, 4);
+    assert.deepStrictEqual(fb, [
+      ["trackCustom", "ConsultaCNPJ", { resultado: "com_sancao" }],
+      ["track", "Lead", { avisar: 1 }],
+      ["track", "Contact", { canal: "whatsapp" }]
+    ]);
+    assert.doesNotMatch(JSON.stringify(fb), /\d{14}/);
+  } finally { delete globalThis.gtag; delete globalThis.fbq; }
+});
+
+test("eventos: sem gtag nem fbq na página, nada quebra", () => {
+  assert.doesNotThrow(() => c.evento("consulta_elegibilidade", { resultado: "sem_sancao" }));
+});

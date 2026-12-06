@@ -326,7 +326,24 @@
     return j.success === true || j.status === "mail_sent";
   }
 
-  var API = { destinoCaptura: destinoCaptura, destinoApi: destinoApi, linkWhatsResultado: linkWhatsResultado, enviouOk: enviouOk, origem: origem, baseDeScript: baseDeScript, proximaJanela: proximaJanela, marcoDeAviso: marcoDeAviso, avisoBaixa: avisoBaixa, linkBaixa: linkBaixa, cnpjValido: cnpjValido, mascara: mascara, moeda: moeda, frase: frase, tipo: tipo, leis: leis, lei: lei,
+  /* Eventos que também vão ao Pixel da Meta, para formar público (ex.: quem consultou e tinha sanção).
+     O fbq só existe se a página carrega o cookies.js com data-pixel, e ali fica em fila: nada sai do
+     navegador sem o aceite dos cookies. Vai só o tipo de resultado ou o canal, nunca o CNPJ. */
+  var PIXEL = {
+    consulta_elegibilidade: ["trackCustom", "ConsultaCNPJ"],
+    captura_consulta: ["track", "Lead"],
+    clique_contato_consulta: ["track", "Contact"]
+  };
+  function evento(nomeEv, params) {
+    var g = typeof window !== "undefined" ? window : globalThis;
+    try { if (g.gtag) g.gtag("event", nomeEv, params || {}); } catch (e) {}
+    try {
+      var p = PIXEL[nomeEv];
+      if (p && typeof g.fbq === "function") g.fbq(p[0], p[1], params || {});
+    } catch (e) {}
+  }
+
+  var API = { evento: evento, destinoCaptura: destinoCaptura, destinoApi: destinoApi, linkWhatsResultado: linkWhatsResultado, enviouOk: enviouOk, origem: origem, baseDeScript: baseDeScript, proximaJanela: proximaJanela, marcoDeAviso: marcoDeAviso, avisoBaixa: avisoBaixa, linkBaixa: linkBaixa, cnpjValido: cnpjValido, mascara: mascara, moeda: moeda, frase: frase, tipo: tipo, leis: leis, lei: lei,
               leiLicitacao: leiLicitacao, nome: nome, alcance: alcance, excesso: excesso, reabilitacao: reabilitacao,
               linhaDoTempo: linhaDoTempo, prazo: prazo, linkContato: linkContato, veredito: veredito, resumo: resumo, data: data };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
@@ -513,8 +530,6 @@
     "color:var(--rc-tx);border:1px solid var(--rc-line);border-radius:4px;box-shadow:none;height:auto;line-height:normal;margin:0;width:100%}",
     ".rc .rc-check input[type=checkbox]{width:16px;height:16px;margin:3px 0 0;opacity:1;position:static;appearance:auto;-webkit-appearance:checkbox}"
   ].join("");
-
-  function evento(nomeEv, params) { try { if (window.gtag) window.gtag("event", nomeEv, params || {}); } catch (e) {} }
 
   function htmlLinha(lt, s, r) {
     if (!lt) return "";
