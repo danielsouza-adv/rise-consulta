@@ -405,6 +405,8 @@
     ".rc-topo{background:var(--rc-ink);color:#fff;padding:30px 32px 28px;border-bottom:3px solid var(--rc-gold)}",
     ".rc h3.rc-tit{font-family:var(--rc-serif);font-weight:600;font-size:1.688em;line-height:1.2;color:#fff}",
     ".rc-topo .rc-sub{color:#c9c9c9;font-size:0.938em;margin-top:8px}",
+    ".rc-selo{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:0.7em;letter-spacing:.09em;text-transform:uppercase;color:var(--rc-gold)}",
+    ".rc-selo span{white-space:nowrap}",
     ".rc-form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}",
     ".rc-form input{flex:1 1 250px;min-width:0;font:inherit;font-size:1.125em;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--rc-ink);",
     "background:#fff;border:1px solid transparent;border-radius:4px;padding:13px 15px;margin:0;height:auto;box-shadow:none}",
@@ -584,15 +586,16 @@
     raiz.innerHTML =
       '<div class="rc-topo"><h3 class="rc-tit">' + esc(titulo) + '</h3>' +
       '<p class="rc-sub">Digite o CNPJ para ver se há sanção vigente no CEIS ou no CNEP, onde ela impede de licitar e quando a reabilitação pode ser pedida.</p>' +
+      '<p class="rc-selo"><span>Gratuita</span><span>Sem cadastro</span><span>Você consulta sem se identificar</span></p>' +
       '<form class="rc-form" novalidate>' +
       '<input id="rc-cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" aria-label="CNPJ da empresa">' +
       '<button class="rc-btn" type="submit">Consultar</button></form>' +
       '<div class="rc-msg" role="alert" aria-live="polite"></div></div>' +
       '<div class="rc-res" aria-live="polite"></div>' +
       '<p class="rc-aviso">Dados públicos do Portal da Transparência (CEIS e CNEP)<span class="rc-atual"></span>. ' +
-      'A consulta é feita no seu navegador: ' + (whatsRes
-        ? 'o CNPJ só sai daqui se você pedir o resultado pelo WhatsApp ou por e-mail, acima.'
-        : temForm ? 'o CNPJ só sai daqui se você pedir o resultado por e-mail no formulário acima.'
+      'Não registramos qual CNPJ foi consultado: ' + (whatsRes
+        ? 'ele só sai desta página se você pedir o resultado pelo WhatsApp ou por e-mail, acima.'
+        : temForm ? 'ele só sai desta página se você pedir o resultado por e-mail no formulário acima.'
         : 'o CNPJ digitado não é enviado nem armazenado.') +
       ' As informações têm caráter informativo e não substituem a leitura do ato punitivo nem a análise jurídica do caso.</p>';
     var input = raiz.querySelector("input"), msg = raiz.querySelector(".rc-msg"), res = raiz.querySelector(".rc-res");
