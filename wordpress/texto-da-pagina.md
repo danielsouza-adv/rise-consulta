@@ -37,6 +37,16 @@ A Lei 14.133 (art. 163) permite que a empresa peça a reabilitação à própria
 
 Em algumas infrações, também é exigida a implantação ou o aperfeiçoamento de programa de integridade.
 
+## Três perdas que não vêm da sanção
+
+A sanção tem prazo e alcance definidos no ato punitivo. O que costuma custar mais caro é o que acontece em volta dela — e nada disso está escrito no cadastro.
+
+- **O bloqueio que a empresa se impõe.** O impedimento costuma alcançar um ente só. Quem para de disputar tudo, por precaução, abandona editais em que continuava habilitado. Essa perda não está no ato punitivo: ela nasce de não se saber o alcance.
+- **O registro que sobrevive ao prazo.** Sanção encerrada e registro ainda ativo travam o pregão na prática, sem efeito jurídico algum. Enquanto a baixa não é pedida ao órgão sancionador, a empresa é barrada por um apontamento que já não vale.
+- **O prazo mínimo que corre sozinho.** Reparar o dano, pagar a multa e cumprir as condições do ato levam meses, e precisam estar documentados. Quem só começa quando o prazo mínimo vence adia a reabilitação pelo tempo que levou para juntar os papéis.
+
+O teto do que a antecipação devolve está na própria lei: no impedimento, de até 3 anos, o pedido cabe a partir de 1 ano; na declaração de inidoneidade, de 3 a 6 anos, a partir de 3. São os limites do art. 163 da Lei 14.133/2021, não uma previsão de caso — o que cada empresa recupera depende dos requisitos cumpridos e da decisão da autoridade que aplicou a sanção.
+
 ## Perguntas frequentes
 
 **A consulta é gratuita e sigilosa?**
