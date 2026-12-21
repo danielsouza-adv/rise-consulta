@@ -297,3 +297,31 @@ test("eventos: GA4 recebe todos; Pixel só resultado, captura e contato, sem CNP
 test("eventos: sem gtag nem fbq na página, nada quebra", () => {
   assert.doesNotThrow(() => c.evento("consulta_elegibilidade", { resultado: "sem_sancao" }));
 });
+
+test("monitoramento: aceita um CNPJ por linha, com ou sem máscara", () => {
+  const r = c.listaDeCnpjs("49.438.548/0001-07\n10568340000177");
+  assert.deepStrictEqual(r.validos, ["49438548000107", "10568340000177"]);
+  assert.deepStrictEqual(r.invalidos, []);
+});
+
+test("monitoramento: aceita vírgula e ponto e vírgula como separadores", () => {
+  const r = c.listaDeCnpjs("49.438.548/0001-07, 10568340000177; 10700757000141");
+  assert.strictEqual(r.validos.length, 3);
+});
+
+test("monitoramento: descarta repetidos, mesmo escritos de formas diferentes", () => {
+  const r = c.listaDeCnpjs("49.438.548/0001-07\n49438548000107");
+  assert.deepStrictEqual(r.validos, ["49438548000107"]);
+});
+
+test("monitoramento: separa os CNPJs que não passam no dígito verificador", () => {
+  const r = c.listaDeCnpjs("49.438.548/0001-07\n11.111.111/1111-11\n123");
+  assert.deepStrictEqual(r.validos, ["49438548000107"]);
+  assert.deepStrictEqual(r.invalidos, ["11.111.111/1111-11", "123"]);
+});
+
+test("monitoramento: linhas vazias e espaços não viram entradas", () => {
+  const r = c.listaDeCnpjs("\n  \n49438548000107\n\n");
+  assert.deepStrictEqual(r.validos, ["49438548000107"]);
+  assert.deepStrictEqual(r.invalidos, []);
+});
