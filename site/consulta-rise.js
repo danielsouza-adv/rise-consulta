@@ -80,18 +80,19 @@
     if (/12\.?846/.test(f)) r.push("12846");
     if (/8\.?429/.test(f)) r.push("8429");
     if (/13\.?303/.test(f)) r.push("13303");
+    if (/8\.?443/.test(f)) r.push("8443");
     return r;
   }
   function lei(fund) { return leis(fund)[0] || ""; }
   /** Lei de licitação do fundamento, só quando há exatamente uma (sem ambiguidade). */
   function leiLicitacao(fund) {
-    var l = leis(fund).filter(function (x) { return x === "14133" || x === "8666" || x === "10520" || x === "13303"; });
+    var l = leis(fund).filter(function (x) { return x === "14133" || x === "8666" || x === "10520" || x === "13303" || x === "8443"; });
     return l.length === 1 ? l[0] : "";
   }
 
-  var NOME_LEI = { "14133": "Lei 14.133", "8666": "Lei 8.666", "10520": "Lei 10.520", "13303": "Lei 13.303" };
+  var NOME_LEI = { "14133": "Lei 14.133", "8666": "Lei 8.666", "10520": "Lei 10.520", "13303": "Lei 13.303", "8443": "Lei 8.443" };
   /* Prazo máximo, em anos, que a lei admite para cada sanção. */
-  var MAXIMO = { "suspensao|8666": 2, "suspensao|13303": 2, "impedimento|14133": 3, "impedimento|10520": 5, "inidoneidade|14133": 6 };
+  var MAXIMO = { "suspensao|8666": 2, "suspensao|13303": 2, "impedimento|14133": 3, "impedimento|10520": 5, "inidoneidade|14133": 6, "inidoneidade|8443": 5 };
 
   var NOMES = { inidoneidade: "Declaração de inidoneidade", impedimento: "Impedimento de licitar e contratar",
                 suspensao: "Suspensão", multa: "Multa ou acordo", judicial: "Proibição por decisão judicial", outra: "Sanção" };
@@ -104,6 +105,8 @@
 
   function alcance(s, t) {
     if (s.a) return "Definido em decisão judicial: " + s.a;
+    if (t === "inidoneidade" && lei(s.l) === "8443")
+      return "Declaração do TCU (Lei 8.443, art. 46): licitações da Administração Pública Federal. O TCU entende que alcança também licitações de estados e municípios com recursos federais. Confirme no acórdão.";
     if (t === "inidoneidade") return "Em regra, toda a Administração Pública, de todos os entes (União, estados, DF e municípios).";
     if (t === "impedimento") {
       if (lei(s.l) === "10520") return "Sanção do pregão (Lei 10.520). O alcance é discutido; em regra, o ente que aplicou. Confirme na decisão.";
@@ -141,6 +144,8 @@
     if (t !== "impedimento" && t !== "inidoneidade") return null;
     var ini = data(s.i) || data(s.p), fim = data(s.f), l = lei(s.l);
     if (!ini) return null;
+    if (l === "8443") return { caso: "sem_regra", quando: null,
+      texto: "Sanção do TCU, aplicada por acórdão (Lei 8.443, art. 46). Não segue a reabilitação do art. 163 da Lei 14.133: em regra, vale até a data final fixada pelo Tribunal. Vale analisar o processo." };
     var REQ = " O pedido exige, entre outros pontos, reparação integral do dano, pagamento da multa e cumprimento das " +
               "condições do ato punitivo; em certas infrações, também programa de integridade (Lei 14.133, art. 163).";
 
@@ -222,8 +227,15 @@
     var ts = lista.map(function (s) { return tipo(s.c); });
     var baixa = lista.length ? null : avisoBaixa(vencidas, false);
     if (baixa) return { c: "n", t: baixa.titulo, d: baixa.fato };
-    if (!lista.length) return { c: "g", t: "Nenhuma sanção vigente no CEIS ou no CNEP para este CNPJ.",
-      d: "Isso não cobre outros cadastros, como a lista de inidôneos do TCU, o SICAF ou cadastros estaduais." };
+    if (!lista.length) return { c: "g", t: "Nenhuma sanção vigente no CEIS, no CNEP ou na lista de inidôneos do TCU para este CNPJ.",
+      d: "Isso não cobre outros cadastros, como o SICAF ou cadastros estaduais." };
+    var inid = lista.filter(function (s) { return tipo(s.c) === "inidoneidade"; });
+    if (inid.length && inid.every(function (s) { return lei(s.l) === "8443"; })) {
+      var outras = ts.some(function (t) { return t === "impedimento" || t === "suspensao" || t === "judicial"; });
+      return { c: "r", t: "Há declaração de inidoneidade do TCU vigente.",
+        d: "Ela impede de licitar na Administração Pública Federal e, para o TCU, em licitações com recursos federais. Fora disso, em regra, não alcança estados e municípios." +
+          (outras ? " Há também outras sanções que restringem licitações: veja o alcance de cada registro." : " Veja o prazo no registro.") };
+    }
     if (ts.indexOf("inidoneidade") >= 0) return { c: "r", t: "Há declaração de inidoneidade vigente.",
       d: "Em regra, enquanto ela durar, a empresa não pode licitar nem contratar com a Administração Pública de nenhum ente." };
     if (ts.some(function (t) { return t === "impedimento" || t === "suspensao" || t === "judicial"; }))
@@ -600,14 +612,14 @@
     raiz.className += " rc";
     raiz.innerHTML =
       '<div class="rc-topo"><h3 class="rc-tit">' + esc(titulo) + '</h3>' +
-      '<p class="rc-sub">Digite o CNPJ para ver se há sanção vigente no CEIS ou no CNEP, onde ela impede de licitar e quando a reabilitação pode ser pedida.</p>' +
+      '<p class="rc-sub">Digite o CNPJ para ver se há sanção vigente no CEIS, no CNEP ou na lista de inidôneos do TCU, onde ela impede de licitar e quando a reabilitação pode ser pedida.</p>' +
       '<p class="rc-selo"><span>Gratuita</span><span>Sem cadastro</span><span>Você consulta sem se identificar</span></p>' +
       '<form class="rc-form" novalidate>' +
       '<input id="rc-cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" aria-label="CNPJ da empresa">' +
       '<button class="rc-btn" type="submit">Consultar</button></form>' +
       '<div class="rc-msg" role="alert" aria-live="polite"></div></div>' +
       '<div class="rc-res" aria-live="polite"></div>' +
-      '<p class="rc-aviso">Dados públicos do Portal da Transparência (CEIS e CNEP)<span class="rc-atual"></span>. ' +
+      '<p class="rc-aviso">Dados públicos do Portal da Transparência (CEIS e CNEP) e do TCU (licitantes inidôneos)<span class="rc-atual"></span>. ' +
       'Não registramos qual CNPJ foi consultado: ' + (whatsRes
         ? 'ele só sai desta página se você pedir o resultado pelo WhatsApp ou por e-mail, acima.'
         : temForm ? 'ele só sai desta página se você pedir o resultado por e-mail no formulário acima.'
