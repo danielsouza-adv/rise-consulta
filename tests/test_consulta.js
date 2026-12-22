@@ -325,3 +325,19 @@ test("monitoramento: linhas vazias e espaços não viram entradas", () => {
   assert.deepStrictEqual(r.validos, ["49438548000107"]);
   assert.deepStrictEqual(r.invalidos, []);
 });
+
+test("inidoneidade do TCU (Lei 8.443): alcance federal, sem reabilitação do art. 163, veredito próprio", () => {
+  const s = { b: "TCU", c: "Declaração de inidoneidade (TCU)", l: "Lei 8.443/1992, art. 46 (Acórdão 1234/2024)", i: "2026-02-21", f: "2031-02-21" };
+  const t = c.tipo(s.c);
+  assert.strictEqual(t, "inidoneidade");
+  assert.match(c.alcance(s, t), /Administração Pública Federal/);
+  assert.doesNotMatch(c.alcance(s, t), /todos os entes/);
+  const r = c.reabilitacao(s, t, new Date(2026, 11, 21));
+  assert.strictEqual(r.caso, "sem_regra");
+  assert.match(r.texto, /art\. 163/);
+  assert.match(c.veredito([s]).t, /inidoneidade do TCU/);
+  assert.match(c.veredito([s, { c: "Impedimento de licitar", l: "Lei 14.133" }]).d, /outras sanções/);
+  assert.match(c.veredito([s, { c: "Declaração de Inidoneidade", l: "Lei 14.133" }]).d, /nenhum ente/);   // inidoneidade geral prevalece
+  assert.strictEqual(c.excesso({ ...s, f: "2033-02-21" }, t).max, 5);
+  assert.match(c.veredito([]).t, /TCU/);
+});

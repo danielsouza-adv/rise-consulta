@@ -93,5 +93,29 @@ class TestGerar(unittest.TestCase):
         self.assertEqual(meta["data_base"], "2026-11-11")             # arquivos locais: cai na data informada
 
 
+    def test_lista_do_tcu_entra_so_quando_o_tcu_nao_lancou_no_ceis(self):
+        tcu = os.path.join(self.d, "tcu.csv")
+        with open(tcu, "w", encoding="latin-1") as f:
+            f.write("sep=|\nNome|CPF/CNPJ|UF|Município|Processo|Link do processo|Acórdão|Data do acórdão|Link dos acórdãos|Trânsito em julgado|Data final da sanção|\n"
+                    "FORA DO CEIS LTDA|11.222.333/0001-81|PB|JOAO PESSOA|000.111/2023-4|x|1234/2024|10/04/2024|y|21/02/2026|21/02/2031|\n"
+                    "JA NO CEIS LTDA|11.444.777/0001-61|CE|FORTALEZA|000.222/2017-1|x|99/2017|06/12/2017|y|30/03/2023|30/03/2028|\n"
+                    "VENCIDA LTDA|22.333.444/0001-05|DF|BRASILIA|000.333/2015-0|x|1/2015|01/02/2015|y|01/02/2016|01/02/2021|\n"
+                    "PESSOA FISICA|123.456.789-09|DF|BRASILIA|000.444/2020-9|x|2/2020|01/02/2020|y|01/02/2021|01/02/2030|\n")
+        ceis = g.ler_zip_ou_csv(self.zipar("c.zip", [
+            ["CEIS", "J", "11444777000161", "JA NO CEIS LTDA", "", "Declaração de Inidoneidade", "30/03/2023", "30/03/2028",
+             "30/03/2023", "TRIBUNAL DE CONTAS DA UNIÃO", "DF", "FEDERAL", "Lei 8443/1992, art. 46", "", "000.222/2017-1"]]))
+        meta = g.gerar({"TCU": g.ler_tcu(tcu), "CEIS": ceis}, self.d, g.date(2026, 12, 21), {})
+        with open(os.path.join(self.d, "11.json"), encoding="utf-8") as f:
+            dados = json.load(f)
+        fora = dados["11222333000181"]["s"]
+        self.assertEqual(len(fora), 1)
+        self.assertEqual((fora[0]["b"], fora[0]["i"], fora[0]["f"], fora[0]["e"]), ("TCU", "2026-02-21", "2031-02-21", "FEDERAL"))
+        self.assertIn("8.443", fora[0]["l"])
+        self.assertEqual([s["b"] for s in dados["11444777000161"]["s"]], ["CEIS"])      # sem duplicar
+        with open(os.path.join(self.d, "22.json"), encoding="utf-8") as f:
+            self.assertNotIn("22333444000105", json.load(f))                           # vencida do TCU não entra
+        self.assertEqual(meta["sancoes_tcu"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
