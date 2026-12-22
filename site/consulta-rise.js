@@ -11,12 +11,35 @@
 
   /* ------------------------------------------------------------------ utilidades */
 
+  /* Teto do monitoramento gratuito. Quem precisa acompanhar mais do que isto
+     tem uma carteira de fornecedores, e aí a conversa é outra. */
+  var MAX_MONITORADOS = 10;
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
   function digitos(s) { return String(s || "").replace(/\D/g, ""); }
+
+  /**
+   * Quebra o campo de monitoramento em CNPJs. Aceita um por linha, separados
+   * por vírgula ou ponto e vírgula, com ou sem máscara. Devolve os válidos
+   * sem repetição e os que não passam no dígito verificador, para o usuário
+   * corrigir em vez de descobrir depois que um deles nunca foi acompanhado.
+   */
+  function listaDeCnpjs(texto) {
+    var brutos = String(texto || "").split(/[\n,;]+/), validos = [], invalidos = [], visto = {};
+    for (var i = 0; i < brutos.length; i++) {
+      var t = brutos[i].trim();
+      if (!t) continue;
+      var d = digitos(t);
+      if (!cnpjValido(d)) { invalidos.push(t); continue; }
+      if (visto[d]) continue;
+      visto[d] = 1; validos.push(d);
+    }
+    return { validos: validos, invalidos: invalidos };
+  }
   function cnpjValido(c) {
     if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
     function dv(base) {
@@ -355,7 +378,7 @@
     } catch (e) {}
   }
 
-  var API = { evento: evento, destinoCaptura: destinoCaptura, destinoApi: destinoApi, linkWhatsResultado: linkWhatsResultado, enviouOk: enviouOk, origem: origem, baseDeScript: baseDeScript, proximaJanela: proximaJanela, marcoDeAviso: marcoDeAviso, avisoBaixa: avisoBaixa, linkBaixa: linkBaixa, cnpjValido: cnpjValido, mascara: mascara, moeda: moeda, frase: frase, tipo: tipo, leis: leis, lei: lei,
+  var API = { evento: evento, listaDeCnpjs: listaDeCnpjs, destinoCaptura: destinoCaptura, destinoApi: destinoApi, linkWhatsResultado: linkWhatsResultado, enviouOk: enviouOk, origem: origem, baseDeScript: baseDeScript, proximaJanela: proximaJanela, marcoDeAviso: marcoDeAviso, avisoBaixa: avisoBaixa, linkBaixa: linkBaixa, cnpjValido: cnpjValido, mascara: mascara, moeda: moeda, frase: frase, tipo: tipo, leis: leis, lei: lei,
               leiLicitacao: leiLicitacao, nome: nome, alcance: alcance, excesso: excesso, reabilitacao: reabilitacao,
               linhaDoTempo: linhaDoTempo, prazo: prazo, linkContato: linkContato, veredito: veredito, resumo: resumo, data: data };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
@@ -518,6 +541,11 @@
     ".rc-cap .rc-cap-whats{margin-top:14px}.rc-cap > p.rc-cap-ou{margin-top:18px}",
     ".rc-cap > p.rc-cap-leg{margin-top:12px;font-size:0.75em;line-height:1.5;color:var(--rc-mut)}",
     ".rc-cap .rc-msg{color:var(--rc-red);margin-top:10px;font-size:0.938em}",
+    ".rc-mon-rotulo{display:block;margin-top:16px;font-size:0.813em;letter-spacing:.06em;text-transform:uppercase;color:var(--rc-mut)}",
+    ".rc-mon-rotulo span{text-transform:none;letter-spacing:0;font-style:italic}",
+    ".rc-mon textarea{width:100%;margin-top:7px;font:inherit;font-size:1em;line-height:1.6;color:var(--rc-tx);",
+    "background:#fff;border:1px solid var(--rc-ln);border-radius:0;padding:11px 13px;resize:vertical}",
+    ".rc-mon textarea:focus{outline:none;border-color:var(--rc-gold)}",
     ".rc-cap-ok{font-size:1em;color:var(--rc-grn)}",
     ".rc-cap-ok b{display:block;font-family:var(--rc-serif);font-size:1.188em;margin-bottom:4px}",
     ".rc-aviso{padding:14px 32px 18px;font-size:0.7em;line-height:1.5;color:var(--rc-mut);opacity:.8}",
@@ -621,8 +649,8 @@
       '<div class="rc-res" aria-live="polite"></div>' +
       '<p class="rc-aviso">Dados públicos do Portal da Transparência (CEIS e CNEP) e do TCU (licitantes inidôneos)<span class="rc-atual"></span>. ' +
       'Não registramos qual CNPJ foi consultado: ' + (whatsRes
-        ? 'ele só sai desta página se você pedir o resultado pelo WhatsApp ou por e-mail, acima.'
-        : temForm ? 'ele só sai desta página se você pedir o resultado por e-mail no formulário acima.'
+        ? 'ele só sai desta página se você pedir o resultado pelo WhatsApp, pedir por e-mail ou ativar o monitoramento.'
+        : temForm ? 'ele só sai desta página se você pedir o resultado por e-mail ou ativar o monitoramento.'
         : 'o CNPJ digitado não é enviado nem armazenado.') +
       ' As informações têm caráter informativo e não substituem a leitura do ato punitivo nem a análise jurídica do caso.</p>';
     var input = raiz.querySelector("input"), msg = raiz.querySelector(".rc-msg"), res = raiz.querySelector(".rc-res");
@@ -671,7 +699,38 @@
           '</div></div>';
       }
       var marco = marcoDeAviso(lista, hoje);
-      if (temForm && (lista.length || vencidas.length)) {
+      var semSancao = !lista.length && !vencidas.length;
+
+      /*
+       * Quem consulta e não tem sanção é a maioria, e até aqui saía da página
+       * sem nada. O monitoramento é a oferta honesta para esse caso: o
+       * resultado vale para hoje, a consulta é por CNPJ (sócio sancionado é
+       * registrado por CPF e não aparece), e o registro costuma entrar no
+       * cadastro antes de a empresa saber.
+       */
+      /* só com o backend próprio: os destinos de reserva recebem o e-mail, mas não gravam nem conferem nada */
+      if (api && semSancao) {
+        h += '<form class="rc-cap rc-mon"><strong>Este resultado vale para hoje.</strong>' +
+          '<p>Uma sanção nova pode ser registrada a qualquer momento, e quem contrata com a empresa nem sempre ' +
+          'fica sabendo. Esta consulta também é por CNPJ: sócio ou administrador ' +
+          'sancionado é registrado por CPF e não aparece aqui.</p>' +
+          '<p class="rc-cap-ou">Acompanhe até ' + MAX_MONITORADOS + ' CNPJs — o seu, o de fornecedores, de parceiros ou de ' +
+          'outras empresas do grupo. Se algum deles entrar no CEIS, no CNEP ou na lista de inidôneos do TCU, avisamos por e-mail.</p>' +
+          '<div class="rc-cap-campos">' +
+          '<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>' +
+          '<input type="email" name="email" placeholder="E-mail" autocomplete="email" required></div>' +
+          '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJs para acompanhar ' +
+          '<span>um por linha</span></label>' +
+          '<textarea id="rc-mon-lista" name="monitorar" rows="3" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
+          '<label class="rc-check"><input type="checkbox" name="conteudo">' +
+          '<span>Quero receber conteúdos sobre licitações e reabilitação.</span></label>' +
+          (api && chaveTs ? '<div class="rc-ts"></div>' : "") +
+          '<button class="rc-btn" type="submit">Ativar o monitoramento</button>' +
+          '<p class="rc-cap-leg">Gratuito. Usamos seu e-mail apenas para esses avisos e para o que você marcar ' +
+          'acima, conforme a nossa <a href="' + esc(politica) + '" target="_blank" rel="noopener">Política de ' +
+          'Privacidade</a>. Você cancela quando quiser.</p>' +
+          '<p class="rc-msg" role="alert"></p></form>';
+      } else if (temForm && (lista.length || vencidas.length)) {
         h += '<form class="rc-cap"><strong>' + (whatsRes ? 'Receba este resultado' : 'Receba este resultado por e-mail') + '</strong>' +
           (whatsRes
             ? '<p>No WhatsApp, o resumo das sanções e as datas chegam na hora, para você guardar ou mostrar ao seu contador.</p>' +
@@ -703,10 +762,29 @@
         var bt = form.querySelector("button"), erro = form.querySelector(".rc-msg"), antes = bt.textContent;
         bt.disabled = true; bt.textContent = "Enviando…"; erro.textContent = "";
         var avisar = marco && form.avisar && form.avisar.checked;
+        var monitorados = null;
+        if (form.monitorar) {
+          monitorados = listaDeCnpjs(form.monitorar.value);
+          if (monitorados.invalidos.length) {
+            erro.textContent = "Confira " + (monitorados.invalidos.length > 1 ? "estes CNPJs" : "este CNPJ") +
+              ": " + monitorados.invalidos.join(", ");
+            bt.disabled = false; bt.textContent = antes; return;
+          }
+          if (!monitorados.validos.length) {
+            erro.textContent = "Informe ao menos um CNPJ para acompanhar.";
+            bt.disabled = false; bt.textContent = antes; return;
+          }
+          if (monitorados.validos.length > MAX_MONITORADOS) {
+            erro.textContent = "O monitoramento gratuito acompanha até " + MAX_MONITORADOS +
+              " CNPJs. Para uma carteira maior, fale com o escritório.";
+            bt.disabled = false; bt.textContent = antes; return;
+          }
+        }
+
         var campos = {
           nome: form.nome.value,
           email: form.email.value,
-          whatsapp: form.whatsapp.value,
+          whatsapp: form.whatsapp ? form.whatsapp.value : "",       /* o monitoramento não pede WhatsApp: o aviso é só por e-mail */
           cnpj: mascara(c),
           empresa: emp ? emp.n : "",
           resultado: (rs || v.t) + " (" + lista.length + " registro(s)" + (vencidas.length ? ", " + vencidas.length + " sem baixa" : "") + ")",
@@ -715,6 +793,11 @@
           aceita_conteudo: form.conteudo.checked ? "sim" : "não",
           origem: origem()
         };
+        if (monitorados) {
+          campos.monitorar = monitorados.validos.map(mascara).join(", ");
+          campos.motivo_aviso = "monitoramento";
+          campos.avisar_em = "contínuo";
+        }
 
         /* Envia a um destino e responde se ele aceitou. Nunca rejeita: quem chama decide se tenta o próximo. */
         function enviar(destino) {
@@ -739,10 +822,19 @@
         /* o backend confere o código do Turnstile; sem código ele recusa e o envio segue para o destino reserva */
         (ts ? ts.codigo() : Promise.resolve(""))
           .then(function (codigo) { return enviar(api ? { url: api.url, api: true, codigo: codigo } : null); })
-          .then(function (ok) { naHora = ok; if (ts) ts.renovar(); return ok || enviar(captura); })
-          .then(function (ok) { return ok || enviar(reserva); })
+          .then(function (ok) { naHora = ok; if (ts) ts.renovar(); return (ok || monitorados) ? ok : enviar(captura); })
+          .then(function (ok) { return (ok || monitorados) ? ok : enviar(reserva); })
           .then(function (ok) {
             if (!ok) throw new Error("recusado");
+            if (monitorados) {
+              evento("monitoramento_ativado", { cnpjs: monitorados.validos.length });
+              form.innerHTML = '<p class="rc-cap-ok"><b>Monitoramento ativo.</b>' +
+                'Avisamos por e-mail se ' + (monitorados.validos.length > 1
+                  ? 'algum destes ' + monitorados.validos.length + ' CNPJs entrar'
+                  : 'este CNPJ entrar') +
+                ' no CEIS, no CNEP ou na lista do TCU. Nenhum outro e-mail, a não ser que você tenha pedido conteúdos acima.</p>';
+              return;
+            }
             evento("captura_consulta", { avisar: avisar ? 1 : 0 });
             form.innerHTML = '<p class="rc-cap-ok">' + (naHora ? '<b>Resultado enviado.</b>O resumo já está a caminho do seu e-mail'
               : '<b>Pedido recebido.</b>O resumo chega ao seu e-mail em até 24 horas úteis') +
