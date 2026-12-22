@@ -708,7 +708,8 @@
        * registrado por CPF e não aparece), e o registro costuma entrar no
        * cadastro antes de a empresa saber.
        */
-      if (temForm && semSancao) {
+      /* só com o backend próprio: os destinos de reserva recebem o e-mail, mas não gravam nem conferem nada */
+      if (api && semSancao) {
         h += '<form class="rc-cap rc-mon"><strong>Este resultado vale para hoje.</strong>' +
           '<p>Quem registra a sanção é o órgão que a aplicou, e o registro costuma aparecer no cadastro ' +
           'antes de a empresa tomar ciência. Esta consulta também é por CNPJ: sócio ou administrador ' +
@@ -822,8 +823,8 @@
         /* o backend confere o código do Turnstile; sem código ele recusa e o envio segue para o destino reserva */
         (ts ? ts.codigo() : Promise.resolve(""))
           .then(function (codigo) { return enviar(api ? { url: api.url, api: true, codigo: codigo } : null); })
-          .then(function (ok) { naHora = ok; if (ts) ts.renovar(); return ok || enviar(captura); })
-          .then(function (ok) { return ok || enviar(reserva); })
+          .then(function (ok) { naHora = ok; if (ts) ts.renovar(); return (ok || monitorados) ? ok : enviar(captura); })
+          .then(function (ok) { return (ok || monitorados) ? ok : enviar(reserva); })
           .then(function (ok) {
             if (!ok) throw new Error("recusado");
             if (monitorados) {
