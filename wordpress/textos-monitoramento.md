@@ -58,10 +58,23 @@ quando quiser.
 
 ---
 
-## 2. E-mail de confirmação
+## 2. E-mail de recibo, na ativação
 
-Disparado na ativação. Serve para a pessoa ter o registro do que pediu e saber
-como sair — sem isso, o primeiro aviso chega como e-mail não solicitado.
+**Não é double opt-in.** O monitoramento já está ativo quando esta mensagem
+chega: ela não pede clique, não condiciona nada e não tem botão. Quem forneceu
+os dados já consentiu — o recibo não repete o pedido de permissão.
+
+Existe por três motivos práticos, nenhum deles de consentimento:
+
+1. **Erro de digitação.** Sem o recibo, quem escreve `gmai.com` fica com
+   monitoramento ativo para um endereço inexistente, e ninguém descobre — nem
+   a pessoa, nem o escritório. O aviso sairia meses depois e voltaria com erro.
+2. **Entregabilidade.** O próximo e-mail pode ser daqui a muitos meses, no dia
+   em que a notícia importa. Um remetente que nunca escreveu antes tende a cair
+   em spam. O recibo chega enquanto a pessoa está na página e esperando, que é
+   quando ela consegue resgatar.
+3. **Expectativa.** Sem a linha "se nada mudar, você não recebe nada", quem
+   passa um ano sem receber conclui que o serviço não funciona.
 
 **Assunto:** Monitoramento ativo — `{n}` CNPJ(s) no CEIS e no CNEP
 
