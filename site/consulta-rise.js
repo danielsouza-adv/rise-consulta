@@ -541,8 +541,9 @@
     ".rc-cap .rc-cap-whats{margin-top:14px}.rc-cap > p.rc-cap-ou{margin-top:18px}",
     ".rc-cap > p.rc-cap-leg{margin-top:12px;font-size:0.75em;line-height:1.5;color:var(--rc-mut)}",
     ".rc-cap .rc-msg{color:var(--rc-red);margin-top:10px;font-size:0.938em}",
-    ".rc-mon-rotulo{display:block;margin-top:16px;font-size:0.813em;letter-spacing:.06em;text-transform:uppercase;color:var(--rc-mut)}",
-    ".rc-mon-rotulo span{text-transform:none;letter-spacing:0;font-style:italic}",
+    ".rc-mon .rc-cap-campos input{grid-column:span 1}",
+    ".rc .rc-mon-rotulo{display:block;margin-top:16px;font-size:0.813em;letter-spacing:.06em;text-transform:uppercase;color:var(--rc-mut)}",
+    ".rc .rc-mon-rotulo span{text-transform:none;letter-spacing:0;font-style:italic}",
     ".rc-mon textarea{width:100%;margin-top:7px;font:inherit;font-size:1em;line-height:1.6;color:var(--rc-tx);",
     "background:#fff;border:1px solid var(--rc-ln);border-radius:0;padding:11px 13px;resize:vertical}",
     ".rc-mon textarea:focus{outline:none;border-color:var(--rc-gold)}",
@@ -720,7 +721,7 @@
           '<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>' +
           '<input type="email" name="email" placeholder="E-mail" autocomplete="email" required></div>' +
           '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJs para acompanhar ' +
-          '<span>um por linha</span></label>' +
+          '<span>(um por linha)</span></label>' +
           '<textarea id="rc-mon-lista" name="monitorar" rows="3" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
           '<label class="rc-check"><input type="checkbox" name="conteudo">' +
           '<span>Quero receber conteúdos sobre licitações e reabilitação.</span></label>' +
