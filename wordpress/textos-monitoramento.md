@@ -1,4 +1,4 @@
-# Textos do monitoramento CEIS/CNEP
+# Textos do monitoramento CEIS/CNEP/TCU
 
 Os textos que o monitoramento usa, do convite ao aviso. Aqui ficam só as
 palavras: a implementação do formulário está em `site/consulta-rise.js` e o
@@ -20,16 +20,15 @@ recebe o outro bloco, o do parecer.
 
 > **Este resultado vale para hoje.**
 >
-> Quem registra a sanção é o órgão que a aplicou, e o registro costuma
-> aparecer no cadastro antes de a empresa tomar ciência. Esta consulta também
-> é por CNPJ: sócio ou administrador sancionado é registrado por CPF e não
+> Uma sanção nova pode ser registrada a qualquer momento, e quem contrata com
+> a empresa nem sempre fica sabendo. Esta consulta também é por CNPJ: sócio ou administrador sancionado é registrado por CPF e não
 > aparece aqui.
 >
 > Acompanhe até 10 CNPJs — o seu, o de fornecedores, de parceiros ou de outras
-> empresas do grupo. Se algum deles entrar no CEIS ou no CNEP, avisamos por
-> e-mail.
+> empresas do grupo. Se algum deles entrar no CEIS, no CNEP ou na lista de
+> inidôneos do TCU, avisamos por e-mail.
 
-Campos: **Seu nome** · **E-mail** · **WhatsApp (opcional)** ·
+Campos: **Seu nome** · **E-mail** ·
 **CNPJs para acompanhar** *(um por linha; já vem com o consultado)*
 
 Caixa: ☐ Quero receber conteúdos sobre licitações e reabilitação.
@@ -51,7 +50,7 @@ quando quiser.
 ### Confirmação na tela
 
 > **Monitoramento ativo.** Avisamos por e-mail se algum destes `{n}` CNPJs
-> entrar no CEIS ou no CNEP. Nenhum outro e-mail, a não ser que você tenha
+> entrar no CEIS, no CNEP ou na lista do TCU. Nenhum outro e-mail, a não ser que você tenha
 > pedido conteúdos acima.
 
 *(com um só CNPJ: "se este CNPJ entrar")*
@@ -76,16 +75,18 @@ Existe por três motivos práticos, nenhum deles de consentimento:
 3. **Expectativa.** Sem a linha "se nada mudar, você não recebe nada", quem
    passa um ano sem receber conclui que o serviço não funciona.
 
-**Assunto:** Monitoramento ativo — `{n}` CNPJ(s) no CEIS e no CNEP
+**Assunto:** Monitoramento ativo — `{n}` CNPJ(s) no CEIS, no CNEP e no TCU
 
 > `{nome}`, seu monitoramento está ativo.
 >
-> Vamos conferir estes CNPJs no CEIS e no CNEP e avisar você por e-mail se
+> Vamos conferir estes CNPJs no CEIS, no CNEP e na lista de inidôneos do TCU
+> e avisar você por e-mail se
 > algum deles passar a ter registro:
 >
 > `{lista de CNPJs, um por linha, com o nome da empresa quando houver}`
 >
-> A conferência é diária e usa os dados públicos do Portal da Transparência.
+> A conferência é diária e usa os dados públicos do Portal da Transparência e
+> do TCU.
 > Se nada mudar, você não recebe nada — este é o único e-mail que enviamos
 > sem haver novidade.
 >
@@ -104,12 +105,12 @@ O principal. Chega quando um CNPJ monitorado passa a ter registro.
 alcança, e qual é o próximo passo concreto. **Não oferece serviço.** Quem
 precisar vai perguntar.
 
-**Assunto:** `{empresa ou CNPJ}` entrou no `{CEIS|CNEP}`
+**Assunto:** `{empresa ou CNPJ}` entrou no `{CEIS|CNEP}` *(ou "entrou na lista de inidôneos do TCU")*
 
 > `{nome}`, apareceu um registro novo em um dos CNPJs que você acompanha.
 >
 > **`{empresa}`** — `{cnpj}`
-> Cadastro: `{CEIS|CNEP}`
+> Cadastro: `{CEIS|CNEP|lista de inidôneos do TCU}`
 > Sanção: `{tipo}`
 > Órgão sancionador: `{orgão}` (`{esfera}`)
 > Vigência: `{início}` a `{fim}` *(ou "sem data final registrada")*
@@ -118,7 +119,7 @@ precisar vai perguntar.
 > **O que isso alcança.** `{alcance}`
 >
 > Encontramos este registro na conferência de `{data}`, feita sobre os dados
-> públicos do Portal da Transparência. A data em que o órgão registrou pode
+> públicos do Portal da Transparência e do TCU. A data em que o órgão registrou pode
 > ser anterior.
 >
 > O documento que decide o resto é o ato punitivo: é nele que estão o
@@ -134,11 +135,15 @@ precisar vai perguntar.
 Preenchida conforme a sanção, com o mesmo texto que a página da consulta já
 usa:
 
+**No backend, a linha sai da função `alcance()` de `site/consulta-rise.js`**, a mesma da
+página. A tabela abaixo é um resumo: se divergir da página, vale a página.
+
 | Sanção | Texto |
 | --- | --- |
 | Impedimento (Lei 14.133) | Em regra, vale perante o ente federativo que aplicou a sanção, não perante toda a Administração. |
 | Suspensão (Lei 8.666, art. 87, III) | Em regra, só o órgão ou a entidade que aplicou a sanção. |
-| Inidoneidade | Alcança a Administração direta e indireta de todos os entes federativos. |
+| Inidoneidade (Lei 14.133 ou Lei 8.666) | Alcança a Administração direta e indireta de todos os entes federativos. |
+| Inidoneidade do TCU (Lei 8.443, art. 46) | Declaração do TCU (Lei 8.443, art. 46): licitações da Administração Pública Federal. O TCU entende que alcança também licitações de estados e municípios com recursos federais. Confirme no acórdão. |
 | Outro registro | Verifique o alcance no ato punitivo: ele varia conforme o fundamento. |
 
 ### Quando for CNPJ de terceiro
@@ -168,12 +173,12 @@ usa a versão própria.)*
 Vale avisar: é a notícia boa do mesmo acompanhamento, e é o momento em que a
 empresa volta a poder disputar.
 
-**Assunto:** `{empresa ou CNPJ}` saiu do `{CEIS|CNEP}`
+**Assunto:** `{empresa ou CNPJ}` saiu do `{CEIS|CNEP}` *(ou "saiu da lista de inidôneos do TCU")*
 
 > `{nome}`, o registro deste CNPJ não aparece mais no cadastro.
 >
 > **`{empresa}`** — `{cnpj}`
-> Cadastro: `{CEIS|CNEP}`
+> Cadastro: `{CEIS|CNEP|lista de inidôneos do TCU}`
 > Deixou de constar na conferência de `{data}`
 >
 > A baixa do registro é feita pelo órgão sancionador. Se a saída não era
