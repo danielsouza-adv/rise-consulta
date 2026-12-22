@@ -711,15 +711,14 @@
       /* só com o backend próprio: os destinos de reserva recebem o e-mail, mas não gravam nem conferem nada */
       if (api && semSancao) {
         h += '<form class="rc-cap rc-mon"><strong>Este resultado vale para hoje.</strong>' +
-          '<p>Quem registra a sanção é o órgão que a aplicou, e o registro costuma aparecer no cadastro ' +
-          'antes de a empresa tomar ciência. Esta consulta também é por CNPJ: sócio ou administrador ' +
+          '<p>Uma sanção nova pode ser registrada a qualquer momento, e quem contrata com a empresa nem sempre ' +
+          'fica sabendo. Esta consulta também é por CNPJ: sócio ou administrador ' +
           'sancionado é registrado por CPF e não aparece aqui.</p>' +
           '<p class="rc-cap-ou">Acompanhe até ' + MAX_MONITORADOS + ' CNPJs — o seu, o de fornecedores, de parceiros ou de ' +
-          'outras empresas do grupo. Se algum deles entrar no CEIS ou no CNEP, avisamos por e-mail.</p>' +
+          'outras empresas do grupo. Se algum deles entrar no CEIS, no CNEP ou na lista de inidôneos do TCU, avisamos por e-mail.</p>' +
           '<div class="rc-cap-campos">' +
           '<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>' +
-          '<input type="email" name="email" placeholder="E-mail" autocomplete="email" required>' +
-          '<input type="text" name="whatsapp" placeholder="WhatsApp (opcional)" autocomplete="tel"></div>' +
+          '<input type="email" name="email" placeholder="E-mail" autocomplete="email" required></div>' +
           '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJs para acompanhar ' +
           '<span>um por linha</span></label>' +
           '<textarea id="rc-mon-lista" name="monitorar" rows="3" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
@@ -785,7 +784,7 @@
         var campos = {
           nome: form.nome.value,
           email: form.email.value,
-          whatsapp: form.whatsapp.value,
+          whatsapp: form.whatsapp ? form.whatsapp.value : "",       /* o monitoramento não pede WhatsApp: o aviso é só por e-mail */
           cnpj: mascara(c),
           empresa: emp ? emp.n : "",
           resultado: (rs || v.t) + " (" + lista.length + " registro(s)" + (vencidas.length ? ", " + vencidas.length + " sem baixa" : "") + ")",
@@ -833,7 +832,7 @@
                 'Avisamos por e-mail se ' + (monitorados.validos.length > 1
                   ? 'algum destes ' + monitorados.validos.length + ' CNPJs entrar'
                   : 'este CNPJ entrar') +
-                ' no CEIS ou no CNEP. Nenhum outro e-mail, a não ser que você tenha pedido conteúdos acima.</p>';
+                ' no CEIS, no CNEP ou na lista do TCU. Nenhum outro e-mail, a não ser que você tenha pedido conteúdos acima.</p>';
               return;
             }
             evento("captura_consulta", { avisar: avisar ? 1 : 0 });
