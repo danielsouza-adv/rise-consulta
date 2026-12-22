@@ -27,11 +27,12 @@ import zipfile
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO = "1.2.0"
+VERSAO = "1.3.0"
 URLS = (
     "https://portaldatransparencia.gov.br/download-de-dados/{base}/{data}",
     "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/{base}/{data}_{BASE}.zip",
 )
+URL_TCU = "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos/exportar-para-csv"
 AGENTE = "Mozilla/5.0 (compatible; rise-consulta/%s; +https://danielssouza.com/metodo-rise/)" % VERSAO
 
 
@@ -87,6 +88,57 @@ def baixar(base, pasta, hoje):
     raise RuntimeError("Não foi possível baixar o %s dos últimos 10 dias." % base.upper())
 
 
+def baixar_tcu(pasta):
+    """Lista de licitantes inidôneos do TCU (Lei 8.443/1992, art. 46). Falhou? A consulta sai sem ela, não para."""
+    os.makedirs(pasta, exist_ok=True)
+    try:
+        req = urllib.request.Request(URL_TCU, headers={"User-Agent": AGENTE})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            dados = r.read()
+        if b"|" not in dados[:400]:
+            raise ValueError("resposta inesperada")
+        destino = os.path.join(pasta, "TCU_inidoneos.csv")
+        with open(destino, "wb") as f:
+            f.write(dados)
+        return destino
+    except Exception as e:
+        print("Aviso: lista do TCU indisponível (%s); a consulta sai só com CEIS e CNEP." % e)
+        return None
+
+
+def ler_tcu(caminho):
+    """CSV do TCU (separado por '|', primeira linha 'sep=|') -> linhas com as colunas do CEIS."""
+    with open(caminho, "rb") as f:
+        bruto = f.read()
+    for enc in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            texto = bruto.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    linhas = [l for l in texto.splitlines() if l.strip() and not l.lower().startswith("sep=")]
+    cab = [chave(c) for c in linhas[0].split("|")]
+    def col(valores, *nomes):
+        for n in nomes:
+            if n in cab and cab.index(n) < len(valores):
+                return valores[cab.index(n)].strip()
+        return ""
+    saida = []
+    for l in linhas[1:]:
+        v = l.split("|")
+        doc = re.sub(r"\D", "", col(v, "CPFCNPJ"))
+        saida.append({
+            "CPF OU CNPJ DO SANCIONADO": doc, "TIPO DE PESSOA": "J" if len(doc) == 14 else "F",
+            "NOME DO SANCIONADO": col(v, "NOME"), "CATEGORIA DA SANÇÃO": "Declaração de inidoneidade (TCU)",
+            "DATA INÍCIO SANÇÃO": col(v, "TRANSITOEMJULGADO") or col(v, "DATADOACORDAO"),
+            "DATA FINAL SANÇÃO": col(v, "DATAFINALDASANCAO"), "DATA PUBLICAÇÃO": col(v, "DATADOACORDAO"),
+            "ÓRGÃO SANCIONADOR": "Tribunal de Contas da União", "UF ÓRGÃO SANCIONADOR": "",
+            "ESFERA ÓRGÃO SANCIONADOR": "FEDERAL", "FUNDAMENTAÇÃO LEGAL": "Lei 8.443/1992, art. 46 (Acórdão %s)" % col(v, "ACORDAO"),
+            "NÚMERO DO PROCESSO": col(v, "PROCESSO"),
+        })
+    return saida
+
+
 CAMPOS = {
     "doc": ("CPFOUCNPJDOSANCIONADO",), "tipo_pessoa": ("TIPODEPESSOA",),
     "nome": ("RAZAOSOCIALCADASTRORECEITA", "NOMEDOSANCIONADO"),
@@ -116,11 +168,17 @@ def gerar(registros_por_base, saida, hoje, origem, data_base=None):
     como "base de"; sem isso, usa `hoje`.
     """
     por_prefixo = defaultdict(dict)
-    total_sancoes = total_vencidas = 0
-    for base, rows in registros_por_base.items():
-        for row in rows:
+    total_sancoes = total_vencidas = total_tcu = 0
+    # A lista do TCU repete o que o TCU já lançou no CEIS: ali entra só a empresa sem registro do TCU no CEIS.
+    tcu_no_ceis = {re.sub(r"\D", "", r["doc"]) for r in map(normalizar, registros_por_base.get("CEIS", []))
+                   if "TRIBUNALDECONTASDAUNIAO" in chave(r["orgao"])}
+    ordem = sorted(registros_por_base, key=lambda b: b == "TCU")
+    for base in ordem:
+        for row in registros_por_base[base]:
             r = normalizar(row)
             doc = re.sub(r"\D", "", r["doc"])
+            if base == "TCU" and doc in tcu_no_ceis:
+                continue
             if r["tipo_pessoa"].upper().startswith("F") or len(doc) != 14:
                 continue                                   # pessoa física nunca entra na consulta
             fim = iso(r["fim"])
@@ -149,6 +207,7 @@ def gerar(registros_por_base, saida, hoje, origem, data_base=None):
             if s not in empresa["s"]:
                 empresa["s"].append(s)
                 total_sancoes += 1
+                total_tcu += base == "TCU"
     os.makedirs(saida, exist_ok=True)
     for arq in os.listdir(saida):
         if re.fullmatch(r"\d{2}\.json", arq):
@@ -159,7 +218,7 @@ def gerar(registros_por_base, saida, hoje, origem, data_base=None):
     meta = {"atualizado_em": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "data_referencia": hoje.isoformat(), "data_base": data_base or hoje.isoformat(), "origem": origem,
             "empresas": sum(1 for v in por_prefixo.values() for e in v.values() if e["s"]), "sancoes": total_sancoes,
-            "vencidas_sem_baixa": total_vencidas, "versao": VERSAO}
+            "vencidas_sem_baixa": total_vencidas, "sancoes_tcu": total_tcu, "versao": VERSAO}
     with open(os.path.join(saida, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     return meta
@@ -169,6 +228,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Gera os dados da Consulta de elegibilidade R.I.S.E.")
     p.add_argument("--ceis")
     p.add_argument("--cnep")
+    p.add_argument("--tcu", help="CSV da lista de inidôneos do TCU (padrão: baixa na hora)")
+    p.add_argument("--sem-tcu", action="store_true", help="gera só com CEIS e CNEP")
     p.add_argument("--saida", default=os.path.join("site", "dados"))
     p.add_argument("--hoje", help="AAAA-MM-DD (padrão: hoje)")
     a = p.parse_args(argv)
@@ -185,7 +246,13 @@ def main(argv=None):
             print("%s baixado (%s)" % (base.upper(), dia))
     # A página informa a data do arquivo mais antigo usado, não a hora (UTC) em que o fluxo rodou.
     data_base = min(dias_base) if dias_base else None
-    meta = gerar({b: ler_zip_ou_csv(c) for b, c in arquivos.items()}, a.saida, hoje, origem, data_base)
+    registros = {b: ler_zip_ou_csv(c) for b, c in arquivos.items()}
+    # com arquivos locais (testes, rodada manual), a lista do TCU só entra se vier por --tcu
+    tcu = None if a.sem_tcu else (a.tcu or (baixar_tcu("bases") if not (a.ceis or a.cnep) else None))
+    if tcu:
+        registros["TCU"] = ler_tcu(tcu)
+        origem["TCU"] = os.path.basename(tcu) if a.tcu else "TCU, lista de licitantes inidôneos de %s" % hoje.isoformat()
+    meta = gerar(registros, a.saida, hoje, origem, data_base)
     print("Gerado: %d empresas, %d sanções em %s" % (meta["empresas"], meta["sancoes"], a.saida))
     return 0
 
