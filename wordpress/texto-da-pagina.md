@@ -3,7 +3,7 @@
 Sugestão de endereço: `danielssouza.com/consulta-ceis-cnep/`. A página antiga `/metodo-rise/` pode apontar para esta, ou receber a consulta.
 
 Título da página (H1) e título para o Google:
-**Consulta CEIS e CNEP por CNPJ: a empresa pode licitar?**
+**Consulta CEIS, CNEP e TCU por CNPJ: a empresa pode licitar?**
 
 Descrição para o Google (meta description, até 155 caracteres):
 Consulte grátis pelo CNPJ se há sanção no CEIS ou CNEP, até quando ela vale, onde ela impede licitar e quando a reabilitação pode ser pedida.
@@ -53,7 +53,7 @@ O teto do que a antecipação devolve está na própria lei: no impedimento, de 
 Sim. A busca é feita no seu próprio navegador sobre os dados públicos do Portal da Transparência; o CNPJ digitado não é enviado nem armazenado.
 
 **Não apareceu nada. A empresa está livre para licitar?**
-A consulta cobre o CEIS e o CNEP. Outros cadastros, como a lista de inidôneos do TCU, o SICAF e cadastros estaduais, não estão incluídos.
+Esta consulta cobre o CEIS, o CNEP e a lista de inidôneos do TCU. O SICAF e os cadastros estaduais e municipais ficam fora.
 
 **A sanção acaba sozinha no fim do prazo?**
 Depende da sanção. Impedimento e suspensão têm prazo certo e deixam de valer quando ele termina; a reabilitação permite antecipar esse retorno, quando os requisitos estão cumpridos. Já a declaração de inidoneidade aplicada com base na antiga Lei 8.666/1993 costuma ser registrada sem data final: ela vale até a reabilitação, que pode ser requerida após 2 anos da aplicação (art. 87, IV e §3º). A lei foi revogada, mas as sanções aplicadas na vigência dela continuam valendo.
