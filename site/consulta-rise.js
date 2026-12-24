@@ -727,8 +727,8 @@
           '<span>Quero receber conteúdos sobre licitações e reabilitação.</span></label>' +
           (api && chaveTs ? '<div class="rc-ts"></div>' : "") +
           '<button class="rc-btn" type="submit">Ativar o monitoramento</button>' +
-          '<p class="rc-cap-leg">Gratuito. Usamos seu e-mail apenas para esses avisos e para o que você marcar ' +
-          'acima, conforme a nossa <a href="' + esc(politica) + '" target="_blank" rel="noopener">Política de ' +
+          '<p class="rc-cap-leg">Gratuito. Usamos seu e-mail para esses avisos, para um resumo mensal, que pode apresentar ' +
+          'serviços do escritório, e para o que você marcar acima, conforme a nossa <a href="' + esc(politica) + '" target="_blank" rel="noopener">Política de ' +
           'Privacidade</a>. Você cancela quando quiser.</p>' +
           '<p class="rc-msg" role="alert"></p></form>';
       } else if (temForm && (lista.length || vencidas.length)) {
@@ -833,7 +833,7 @@
                 'Avisamos por e-mail se ' + (monitorados.validos.length > 1
                   ? 'algum destes ' + monitorados.validos.length + ' CNPJs entrar'
                   : 'este CNPJ entrar') +
-                ' no CEIS, no CNEP ou na lista do TCU. Nenhum outro e-mail, a não ser que você tenha pedido conteúdos acima.</p>';
+                ' no CEIS, no CNEP ou na lista do TCU, e enviamos um resumo por mês. Outros conteúdos, só se você tiver pedido acima.</p>';
               return;
             }
             evento("captura_consulta", { avisar: avisar ? 1 : 0 });

@@ -35,8 +35,8 @@ Caixa: ☐ Quero receber conteúdos sobre licitações e reabilitação.
 
 Botão: **Ativar o monitoramento**
 
-Legenda: Gratuito. Usamos seu e-mail apenas para esses avisos e para o que
-você marcar acima, conforme a nossa Política de Privacidade. Você cancela
+Legenda: Gratuito. Usamos seu e-mail para esses avisos, para um resumo mensal,
+que pode apresentar serviços do escritório, e para o que você marcar acima, conforme a nossa Política de Privacidade. Você cancela
 quando quiser.
 
 ### Erros do formulário
@@ -50,8 +50,8 @@ quando quiser.
 ### Confirmação na tela
 
 > **Monitoramento ativo.** Avisamos por e-mail se algum destes `{n}` CNPJs
-> entrar no CEIS, no CNEP ou na lista do TCU. Nenhum outro e-mail, a não ser que você tenha
-> pedido conteúdos acima.
+> entrar no CEIS, no CNEP ou na lista do TCU, e enviamos um resumo por mês. Outros
+> conteúdos, só se você tiver pedido acima.
 
 *(com um só CNPJ: "se este CNPJ entrar")*
 
@@ -87,8 +87,8 @@ Existe por três motivos práticos, nenhum deles de consentimento:
 >
 > A conferência é diária e usa os dados públicos do Portal da Transparência e
 > do TCU.
-> Se nada mudar, você não recebe nada — este é o único e-mail que enviamos
-> sem haver novidade.
+> Se a conferência encontrar mudança, avisamos por e-mail. Fora isso, você
+> recebe só um resumo no começo de cada mês.
 >
 > Para parar de acompanhar um CNPJ ou encerrar o monitoramento, responda esta
 > mensagem.
