@@ -24,12 +24,15 @@ recebe o outro bloco, o do parecer.
 > a empresa nem sempre fica sabendo. Esta consulta também é por CNPJ: sócio ou administrador sancionado é registrado por CPF e não
 > aparece aqui.
 >
-> Acompanhe até 10 CNPJs — o seu, o de fornecedores, de parceiros ou de outras
-> empresas do grupo. Se algum deles entrar no CEIS, no CNEP ou na lista de
+> Acompanhe 1 CNPJ de graça. Se ele entrar no CEIS, no CNEP ou na lista de
 > inidôneos do TCU, avisamos por e-mail.
+>
+> Tem filiais ou outras empresas no grupo? Conheça o Monitor de Elegibilidade.
+
+*(Um CNPJ por pessoa desde 30/12/2026, decisão do Daniel. Antes eram 10.)*
 
 Campos: **Seu nome** · **E-mail** ·
-**CNPJs para acompanhar** *(um por linha; já vem com o consultado)*
+**CNPJ para acompanhar** *(já vem com o consultado)*
 
 Caixa: ☐ Quero receber conteúdos sobre licitações e reabilitação.
 
@@ -45,7 +48,7 @@ quando quiser.
 | --- | --- |
 | CNPJ inválido | Confira este CNPJ: `{cnpj}` — *(plural: "Confira estes CNPJs:")* |
 | Nenhum CNPJ | Informe ao menos um CNPJ para acompanhar. |
-| Acima do teto | O monitoramento gratuito acompanha até 10 CNPJs. Para uma carteira maior, fale com o escritório. |
+| Acima do teto | O monitoramento gratuito acompanha 1 CNPJ por pessoa. Para acompanhar mais, conheça o Monitor de Elegibilidade. |
 
 ### Confirmação na tela
 
@@ -165,6 +168,21 @@ contratar:
 *(O backend distingue pelo CNPJ: o consultado na página é o "próprio"; os
 demais da lista são "terceiro". Se a pessoa digitou só um e é o consultado,
 usa a versão própria.)*
+
+---
+
+## 3-A. Quando a data final muda, ou passa e o registro continua
+
+**Assunto:** `{empresa ou CNPJ}`: mudou a data final de um registro *(ou ": a data final passou e o registro continua")*
+
+> `{nome}`, a data final de um registro que você acompanha mudou.
+> *(ou: "passou, e ele continua no cadastro.")*
+>
+> `{bloco de dados}` · Data final antes: `{data}` · Data final agora: `{data}`
+>
+> *(se venceu)* A data final passou, e o registro segue visível para quem
+> consulta este CNPJ. A baixa cabe ao órgão que aplicou a sanção. Se ela ainda
+> produz efeitos, só o ato punitivo diz.
 
 ---
 

@@ -48,6 +48,7 @@ O e-mail que chega traz o CNPJ, a empresa, o resumo dos registros e o campo `avi
 | `wordpress/bloco-html.html` | a consulta |
 | `wordpress/bloco-autoridade.html` | "Quem assina o parecer", entre a seção do parecer e o formulário |
 | `wordpress/bloco-oferta.html` | o formulário de pedido de análise, no fim da página |
+| `wordpress/pagina-monitor-de-elegibilidade.html` | a página do Monitor de Elegibilidade, inteira num widget |
 | `wordpress/politica-de-privacidade.html` | a página da política |
 
 ## Backend de leads (opcional)

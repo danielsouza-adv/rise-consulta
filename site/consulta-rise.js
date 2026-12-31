@@ -11,9 +11,12 @@
 
   /* ------------------------------------------------------------------ utilidades */
 
-  /* Teto do monitoramento gratuito. Quem precisa acompanhar mais do que isto
-     tem uma carteira de fornecedores, e aí a conversa é outra. */
-  var MAX_MONITORADOS = 10;
+  /* Teto do monitoramento gratuito, por pessoa (o backend confere). Mais do que isto
+     é o Monitor de Elegibilidade, pago. */
+  var MAX_MONITORADOS = 1;
+  var MONITOR = "https://danielssouza.com/monitor-de-elegibilidade/";
+
+  var ACIMA_DO_TETO = "O monitoramento gratuito acompanha 1 CNPJ por pessoa. Para acompanhar mais, conheça o Monitor de Elegibilidade.";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -715,14 +718,12 @@
           '<p>Uma sanção nova pode ser registrada a qualquer momento, e quem contrata com a empresa nem sempre ' +
           'fica sabendo. Esta consulta também é por CNPJ: sócio ou administrador ' +
           'sancionado é registrado por CPF e não aparece aqui.</p>' +
-          '<p class="rc-cap-ou">Acompanhe até ' + MAX_MONITORADOS + ' CNPJs — o seu, o de fornecedores, de parceiros ou de ' +
-          'outras empresas do grupo. Se algum deles entrar no CEIS, no CNEP ou na lista de inidôneos do TCU, avisamos por e-mail.</p>' +
+          '<p class="rc-cap-ou">Acompanhe 1 CNPJ de graça. Se ele entrar no CEIS, no CNEP ou na lista de inidôneos do TCU, avisamos por e-mail.</p>' +
           '<div class="rc-cap-campos">' +
           '<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>' +
           '<input type="email" name="email" placeholder="E-mail" autocomplete="email" required></div>' +
-          '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJs para acompanhar ' +
-          '<span>(um por linha)</span></label>' +
-          '<textarea id="rc-mon-lista" name="monitorar" rows="3" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
+          '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJ para acompanhar</label>' +
+          '<textarea id="rc-mon-lista" name="monitorar" rows="1" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
           '<label class="rc-check"><input type="checkbox" name="conteudo">' +
           '<span>Quero receber conteúdos sobre licitações e reabilitação.</span></label>' +
           (api && chaveTs ? '<div class="rc-ts"></div>' : "") +
@@ -730,6 +731,7 @@
           '<p class="rc-cap-leg">Gratuito. Usamos seu e-mail para esses avisos, para um resumo mensal, que pode apresentar ' +
           'serviços do escritório, e para o que você marcar acima, conforme a nossa <a href="' + esc(politica) + '" target="_blank" rel="noopener">Política de ' +
           'Privacidade</a>. Você cancela quando quiser.</p>' +
+          '<p class="rc-cap-leg">Tem filiais ou outras empresas no grupo? Conheça o <a href="' + MONITOR + '" target="_blank" rel="noopener">Monitor de Elegibilidade</a>.</p>' +
           '<p class="rc-msg" role="alert"></p></form>';
       } else if (temForm && (lista.length || vencidas.length)) {
         h += '<form class="rc-cap"><strong>' + (whatsRes ? 'Receba este resultado' : 'Receba este resultado por e-mail') + '</strong>' +
@@ -776,8 +778,7 @@
             bt.disabled = false; bt.textContent = antes; return;
           }
           if (monitorados.validos.length > MAX_MONITORADOS) {
-            erro.textContent = "O monitoramento gratuito acompanha até " + MAX_MONITORADOS +
-              " CNPJs. Para uma carteira maior, fale com o escritório.";
+            erro.textContent = ACIMA_DO_TETO;
             bt.disabled = false; bt.textContent = antes; return;
           }
         }
@@ -800,6 +801,7 @@
           campos.avisar_em = "contínuo";
         }
 
+        var acima = false;                  /* o backend respondeu que este e-mail já acompanha outro CNPJ */
         /* Envia a um destino e responde se ele aceitou. Nunca rejeita: quem chama decide se tenta o próximo. */
         function enviar(destino) {
           if (!destino) return Promise.resolve(false);
@@ -815,7 +817,7 @@
           if (destino.api && destino.codigo) d.append("cf-turnstile-response", destino.codigo);
           return fetch(destino.url, { method: "POST", body: d })
             .then(function (r) { return r.json(); })
-            .then(enviouOk)
+            .then(function (r) { if (r && r.erro === "acima do teto") acima = true; return enviouOk(r); })
             .catch(function () { return false; });
         }
 
@@ -843,7 +845,7 @@
           })
           .catch(function () {
             bt.disabled = false; bt.textContent = antes;
-            erro.textContent = "Não consegui enviar agora. Tente de novo em instantes.";
+            erro.textContent = acima ? ACIMA_DO_TETO : "Não consegui enviar agora. Tente de novo em instantes.";
           });
       });
       /* A página que hospeda a consulta pode ouvir o resultado (por exemplo, para preencher o formulário). */
