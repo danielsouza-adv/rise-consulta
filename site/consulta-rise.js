@@ -11,9 +11,12 @@
 
   /* ------------------------------------------------------------------ utilidades */
 
-  /* Teto do monitoramento gratuito. Quem precisa acompanhar mais do que isto
-     tem uma carteira de fornecedores, e aí a conversa é outra. */
-  var MAX_MONITORADOS = 10;
+  /* Teto do monitoramento gratuito, por pessoa (o backend confere). Mais do que isto
+     é o Monitor de Elegibilidade, pago. */
+  var MAX_MONITORADOS = 1;
+  var MONITOR = "https://danielssouza.com/monitor-de-elegibilidade/";
+
+  var ACIMA_DO_TETO = "O monitoramento gratuito acompanha 1 CNPJ por pessoa. Para acompanhar mais, conheça o Monitor de Elegibilidade.";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -133,7 +136,7 @@
     if (t === "inidoneidade") return "Em regra, toda a Administração Pública, de todos os entes (União, estados, DF e municípios).";
     if (t === "impedimento") {
       if (lei(s.l) === "10520") return "Sanção do pregão (Lei 10.520). O alcance é discutido; em regra, o ente que aplicou. Confirme na decisão.";
-      if (lei(s.l) === "14133") return "Em regra, só a Administração do ente que aplicou a sanção (Lei 14.133, art. 156, §4º). Com os demais entes, a empresa pode contratar.";
+      if (lei(s.l) === "14133") return "Em regra, só a Administração do ente que aplicou a sanção (Lei 14.133, art. 156, §4º).";
       if (leiLicitacao(s.l) === "13303") return "Em regra, só a empresa estatal que aplicou a sanção (Lei 13.303, art. 83, III). Confirme na decisão.";
       return "Em regra, só o ente ou a entidade que aplicou a sanção. Confirme na decisão.";
     }
@@ -549,6 +552,11 @@
     ".rc-mon textarea:focus{outline:none;border-color:var(--rc-gold)}",
     ".rc-cap-ok{font-size:1em;color:var(--rc-grn)}",
     ".rc-cap-ok b{display:block;font-family:var(--rc-serif);font-size:1.188em;margin-bottom:4px}",
+    /* Monitor pago: filete dourado e fundo branco, para não disputar com a chamada preta nem com o formulário */
+    ".rc-moni{margin:22px 0;padding:22px 24px;border:1px solid var(--rc-gold);border-left-width:3px;background:#fff}",
+    ".rc-moni .rc-moni-olho{font-size:0.875em;font-weight:600;color:var(--rc-goldtx)}",
+    ".rc-moni strong{display:block;margin-top:4px;font-family:var(--rc-serif);font-weight:600;font-size:1.25em;line-height:1.3;color:var(--rc-ink)}",
+    ".rc-moni > p{margin-top:8px;max-width:72ch}.rc-moni .rc-btn{margin-top:16px}",
     ".rc-aviso{padding:14px 32px 18px;font-size:0.7em;line-height:1.5;color:var(--rc-mut);opacity:.8}",
 
     "@media (max-width:560px){.rc{margin:20px auto}.rc-topo{padding:24px 20px 22px}.rc h3.rc-tit{font-size:1.438em}.rc-res{padding:22px 20px 4px}",
@@ -681,6 +689,17 @@
       });
     });
 
+    /* Oferta do Monitor pago, em todo resultado e sempre por último: com sanção, o caminho principal é a análise do caso */
+    function htmlMonitor(limpo) {
+      return '<div class="rc-moni"><p class="rc-moni-olho">Monitor de Elegibilidade</p><strong>' +
+        (limpo ? 'A sua empresa conferida todos os dias, com relatório assinado por advogado.' : 'Saiba da próxima mudança quando ela aparecer na base pública.') + '</strong>' +
+        '<p>' + (limpo ? 'Além do CEIS, do CNEP e do TCU, conferimos a situação na Receita Federal e as publicações do Diário Oficial do DF que citam o CNPJ.'
+          : 'Conferimos o CNPJ todos os dias no CEIS, no CNEP, no TCU, na Receita Federal e no Diário Oficial do DF: registro novo, data que muda, baixa que sai.') +
+        ' Todo mês, você recebe um relatório assinado.</p>' +
+        '<p class="rc-moni-preco">A partir de <b>R$ 147 por mês</b>, para 1 CNPJ. Planos para filiais e grupos.</p>' +
+        '<a class="rc-btn rc-moni-link" href="' + MONITOR + '" target="_blank" rel="noopener">Conhecer o Monitor</a></div>';
+    }
+
     function mostrar(c, emp) {
       var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
       var lista = emp ? emp.s : [], vencidas = (emp && emp.v) || [];
@@ -715,14 +734,12 @@
           '<p>Uma sanção nova pode ser registrada a qualquer momento, e quem contrata com a empresa nem sempre ' +
           'fica sabendo. Esta consulta também é por CNPJ: sócio ou administrador ' +
           'sancionado é registrado por CPF e não aparece aqui.</p>' +
-          '<p class="rc-cap-ou">Acompanhe até ' + MAX_MONITORADOS + ' CNPJs — o seu, o de fornecedores, de parceiros ou de ' +
-          'outras empresas do grupo. Se algum deles entrar no CEIS, no CNEP ou na lista de inidôneos do TCU, avisamos por e-mail.</p>' +
+          '<p class="rc-cap-ou">Acompanhe 1 CNPJ de graça. Se ele entrar no CEIS, no CNEP ou na lista de inidôneos do TCU, avisamos por e-mail.</p>' +
           '<div class="rc-cap-campos">' +
           '<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>' +
           '<input type="email" name="email" placeholder="E-mail" autocomplete="email" required></div>' +
-          '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJs para acompanhar ' +
-          '<span>(um por linha)</span></label>' +
-          '<textarea id="rc-mon-lista" name="monitorar" rows="3" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
+          '<label class="rc-mon-rotulo" for="rc-mon-lista">CNPJ para acompanhar</label>' +
+          '<textarea id="rc-mon-lista" name="monitorar" rows="1" spellcheck="false">' + esc(mascara(c)) + '</textarea>' +
           '<label class="rc-check"><input type="checkbox" name="conteudo">' +
           '<span>Quero receber conteúdos sobre licitações e reabilitação.</span></label>' +
           (api && chaveTs ? '<div class="rc-ts"></div>' : "") +
@@ -755,6 +772,7 @@
           'Você pode pedir a exclusão quando quiser.</p>' +
           '<p class="rc-msg" role="alert"></p></form>';
       }
+      h += htmlMonitor(semSancao);
       res.innerHTML = h;
       var form = res.querySelector(".rc-cap");
       var ts = form && form.querySelector(".rc-ts") ? turnstile(form.querySelector(".rc-ts"), chaveTs) : null;
@@ -776,8 +794,7 @@
             bt.disabled = false; bt.textContent = antes; return;
           }
           if (monitorados.validos.length > MAX_MONITORADOS) {
-            erro.textContent = "O monitoramento gratuito acompanha até " + MAX_MONITORADOS +
-              " CNPJs. Para uma carteira maior, fale com o escritório.";
+            erro.textContent = ACIMA_DO_TETO;
             bt.disabled = false; bt.textContent = antes; return;
           }
         }
@@ -800,6 +817,7 @@
           campos.avisar_em = "contínuo";
         }
 
+        var acima = false;                  /* o backend respondeu que este e-mail já acompanha outro CNPJ */
         /* Envia a um destino e responde se ele aceitou. Nunca rejeita: quem chama decide se tenta o próximo. */
         function enviar(destino) {
           if (!destino) return Promise.resolve(false);
@@ -815,7 +833,7 @@
           if (destino.api && destino.codigo) d.append("cf-turnstile-response", destino.codigo);
           return fetch(destino.url, { method: "POST", body: d })
             .then(function (r) { return r.json(); })
-            .then(enviouOk)
+            .then(function (r) { if (r && r.erro === "acima do teto") acima = true; return enviouOk(r); })
             .catch(function () { return false; });
         }
 
@@ -843,7 +861,7 @@
           })
           .catch(function () {
             bt.disabled = false; bt.textContent = antes;
-            erro.textContent = "Não consegui enviar agora. Tente de novo em instantes.";
+            erro.textContent = acima ? ACIMA_DO_TETO : "Não consegui enviar agora. Tente de novo em instantes.";
           });
       });
       /* A página que hospeda a consulta pode ouvir o resultado (por exemplo, para preencher o formulário). */
@@ -851,6 +869,8 @@
         registros: lista.length, tipos: lista.map(function (s) { return tipo(s.c); }),
         vencidas: vencidas.length, tiposVencidas: vencidas.map(function (s) { return tipo(s.c); }) } })); } catch (e) {}
       var wr = res.querySelector(".rc-cap-whats");
+      var mo = res.querySelector(".rc-moni-link");
+      if (mo) mo.addEventListener("click", function () { evento("clique_monitor", { resultado: lista.length ? "com_sancao" : vencidas.length ? "sem_baixa" : "sem_sancao" }); });
       if (wr) wr.addEventListener("click", function () { evento("clique_whatsapp_resultado", {}); });
       Array.prototype.forEach.call(res.querySelectorAll("[data-baixa]"), function (a) {
         a.addEventListener("click", function () {
