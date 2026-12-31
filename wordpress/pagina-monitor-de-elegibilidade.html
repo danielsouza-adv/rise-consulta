@@ -4,7 +4,7 @@
 
   NÃO PUBLICAR AINDA. A página já vende o serviço como ativo (decisão do Daniel em 31/12/2026: publicação segurada).
   Só entra no ar quando tudo o que ela promete estiver funcionando, inclusive a cobrança.
-  Os botões de assinar abrem o WhatsApp do escritório com o plano escolhido (a Clara atende).
+  Os botões de assinar levam à contratação direta, com o plano escolhido, a qualquer hora. Dúvidas e 50 CNPJs ou mais vão para o WhatsApp (a Clara atende).
 
   O número de sanções vencidas é lido da base publicada; o que está escrito no HTML é o de 30/12/2026
   e só aparece se a leitura falhar.
@@ -179,16 +179,16 @@
       </ul>
       <div class="mon-planos">
         <article><h3>Avulso</h3><p class="mon-qtd">1 CNPJ</p><p class="mon-copy">Para acompanhar um único CNPJ com seriedade.</p><p class="mon-preco">R$ 147<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Avulso, 1 CNPJ" aria-label="Assinar o plano Avulso">Assinar este plano</a></article>
+          <a class="mon-btn" href="https://rise-leads.dssouza.workers.dev/assinar?plano=avulso" data-assinar="avulso" aria-label="Assinar o plano Avulso">Assinar este plano</a></article>
         <article class="mon-rec"><span class="mon-selo">Recomendado</span><h3>Essencial</h3><p class="mon-qtd">até 5 CNPJs</p><p class="mon-copy">Para grupos pequenos e empresas com filiais.</p><p class="mon-preco">R$ 397<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Essencial, até 5 CNPJs" aria-label="Assinar o plano Essencial">Assinar este plano</a></article>
+          <a class="mon-btn" href="https://rise-leads.dssouza.workers.dev/assinar?plano=essencial" data-assinar="essencial" aria-label="Assinar o plano Essencial">Assinar este plano</a></article>
         <article><h3>Empresarial</h3><p class="mon-qtd">até 20 CNPJs</p><p class="mon-copy">O grupo inteiro num só relatório, com histórico unificado.</p><p class="mon-preco">R$ 997<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Empresarial, até 20 CNPJs" aria-label="Assinar o plano Empresarial">Assinar este plano</a></article>
+          <a class="mon-btn" href="https://rise-leads.dssouza.workers.dev/assinar?plano=empresarial" data-assinar="empresarial" aria-label="Assinar o plano Empresarial">Assinar este plano</a></article>
         <article><h3>Corporativo</h3><p class="mon-qtd">até 49 CNPJs</p><p class="mon-copy">Para holdings e operações com muitas unidades.</p><p class="mon-preco">R$ 1.897<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Corporativo, até 49 CNPJs" aria-label="Assinar o plano Corporativo">Assinar este plano</a></article>
+          <a class="mon-btn" href="https://rise-leads.dssouza.workers.dev/assinar?plano=corporativo" data-assinar="corporativo" aria-label="Assinar o plano Corporativo">Assinar este plano</a></article>
       </div>
       <p class="mon-cond">50 CNPJs ou mais: <a data-plano="Carteira, 50 CNPJs ou mais">fale com o escritório</a>. No plano anual, você paga 10 meses e leva 12.</p>
-      <p class="mon-miuda">Sem taxa de adesão. Sem fidelidade no plano mensal: cancelou, não há nova cobrança.</p>
+      <p class="mon-miuda">Sem taxa de adesão. Sem fidelidade no plano mensal: cancelou, não há nova cobrança. O plano anual se renova sozinho, com aviso 30 e 7 dias antes. Se for cancelado no meio do período, descontamos os meses usados, pelo preço mensal, e multa de 10% sobre o saldo. Desistência em até 7 dias: devolução integral.</p>
       <div class="mon-bonus"><b>Vai contratar o Parecer de Elegibilidade?</b> Os primeiros 3 meses do Monitor já vêm incluídos para o CNPJ analisado, contados da entrega do Parecer. Avisamos antes do fim, e não há cobrança automática. <a href="#o-que-e-o-parecer">O que é o Parecer?</a></div>
     </div>
   </section>
@@ -237,8 +237,8 @@
     <div class="mon-larg">
       <h2>O cadastro muda sem avisar. <em>Nós avisamos.</em></h2>
       <p class="mon-fim-sub">Você informa os CNPJs e recebe o primeiro status em até 24 horas depois da ativação.</p>
-      <a class="mon-btn" data-texto="Olá! Quero assinar o Monitor de Elegibilidade.">Assinar agora</a>
-      <p class="mon-leg">Você fala com a Clara, assistente virtual do escritório. Seus dados são usados para responder a este pedido, conforme a <a href="https://danielssouza.com/politica-de-privacidade/">Política de Privacidade</a>. Prefere e-mail? contato@danielssouza.com</p>
+      <a class="mon-btn" href="https://rise-leads.dssouza.workers.dev/assinar" data-assinar="geral">Assinar agora</a>
+      <p class="mon-leg">Prefere tirar uma dúvida antes? <a data-texto="Olá! Tenho uma dúvida sobre o Monitor de Elegibilidade.">Fale com a Clara</a>, assistente virtual do escritório, pelo WhatsApp. Seus dados são tratados conforme a <a href="https://danielssouza.com/politica-de-privacidade/">Política de Privacidade</a>. Prefere e-mail? contato@danielssouza.com</p>
       <p class="mon-leg"><a href="https://danielssouza.com/termos-do-monitor/">Termos de Uso do Monitor</a></p>
       <p class="mon-leg">Daniel de Souza · OAB/DF 71.124 · D'Souza Advocacia Empresarial · Brasília/DF</p>
     </div>
@@ -409,6 +409,10 @@
     a.href = "https://wa.me/5561998780564?text=" + encodeURIComponent(texto);
     a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", function () { ev("clique_monitor", { plano: plano || "geral" }); });
+  });
+
+  Array.prototype.forEach.call(raiz.querySelectorAll("[data-assinar]"), function (a) {
+    a.addEventListener("click", function () { ev("clique_monitor", { plano: a.getAttribute("data-assinar") }); });
   });
 
   /* O link da caixa de preços abre a resposta sobre o Parecer. */
