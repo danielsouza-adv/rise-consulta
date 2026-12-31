@@ -2,8 +2,9 @@
   Página "Monitor de Elegibilidade": danielssouza.com/monitor-de-elegibilidade/
   Cole tudo num único widget HTML do Elementor (página em largura total, sem título do tema).
 
-  Fase de lançamento: os botões levam à lista de lançamento no WhatsApp (a Clara atende). Quando as
-  assinaturas abrirem (fevereiro de 2027), trocar o aviso .mon-aviso, o .mon-fim-sub e os textos dos botões.
+  NÃO PUBLICAR AINDA. A página já vende o serviço como ativo (decisão do Daniel em 31/12/2026: publicação segurada).
+  Só entra no ar quando tudo o que ela promete estiver funcionando, inclusive a cobrança.
+  Os botões de assinar abrem o WhatsApp do escritório com o plano escolhido (a Clara atende).
 
   O número de sanções vencidas é lido da base publicada; o que está escrito no HTML é o de 30/12/2026
   e só aparece se a leitura falhar.
@@ -28,11 +29,11 @@
         <p class="mon-lead">Acompanhamos os CNPJs da sua empresa todos os dias do ano nos cadastros que o pregoeiro
           consulta. Apareceu na base pública, você fica sabendo. E todo mês recebe um relatório assinado por advogado.</p>
         <div class="mon-acoes">
-          <a class="mon-btn" data-texto="Olá! Quero entrar na lista de lançamento do Monitor de Elegibilidade.">Entrar na lista de fevereiro</a>
+          <a class="mon-btn" href="#planos">Assinar o Monitor</a>
           <a class="mon-btn mon-btn-sec" href="#relatorio">Ver um relatório</a>
         </div>
-        <p class="mon-aviso"><b>Nenhum valor agora.</b> As assinaturas abrem em fevereiro de 2027, e você só assina se quiser.</p>
-        <p class="mon-gratis">Quer ver como está hoje? <a href="https://danielssouza.com/consulta-ceis-e-cnep/">Consulte um CNPJ de graça</a>.</p>
+        <p class="mon-aviso">A partir de R$ 147 por mês. Sem taxa de adesão e sem fidelidade no plano mensal.</p>
+        <p class="mon-gratis">Quer ver como está hoje? <a href="https://danielssouza.com/consulta-ceis-e-cnep/">Consulte um CNPJ gratuitamente</a>.</p>
       </div>
       <figure class="mon-alerta mon-capa r" aria-label="Exemplo ilustrativo de aviso">
         <figcaption><span>Exemplo ilustrativo</span><span class="mon-cor r">Vermelho</span></figcaption>
@@ -59,7 +60,7 @@
       </div>
     </div>
     <div class="mon-larg mon-dores">
-      <div><h3>O prazo acabou. O registro, não.</h3><p>A baixa cabe ao órgão que aplicou a sanção. Se ele não faz, o registro continua à vista, e a empresa pode nem saber.</p></div>
+      <div><h3>O prazo acabou. O registro, não.</h3><p>Impedimento e suspensão têm data para terminar, mas o cadastro às vezes continua mostrando. Quem olha o CEIS vê a sanção. Quem não pede a baixa pode perder o edital por um registro vencido.</p></div>
       <div><h3>A sanção é nova. A notícia chega no pregão.</h3><p>Órgãos, municípios e estatais registram no mesmo cadastro. Quem não acompanha pode descobrir na hora da habilitação.</p></div>
       <div><h3>Saiu no Diário. O prazo já pode estar correndo.</h3><p>No DF, uma decisão pode ser publicada antes de chegar ao cadastro. O prazo de defesa ou recurso não espera a empresa descobrir.</p></div>
     </div>
@@ -146,8 +147,8 @@
           <h3>O que você recebe</h3>
           <ul class="mon-lista">
             <li>Relatório mensal em PDF, com a cor e a situação de cada CNPJ</li>
-            <li>Aviso por e-mail quando algo muda. Ele traz o fato, a fonte e a data, não uma oferta</li>
-            <li>Leitura assinada pelo advogado sobre cada mudança</li>
+            <li>Aviso por e-mail quando algo muda, com o fato, a fonte e a data</li>
+            <li>Leitura assinada pelo advogado</li>
             <li>Histórico das mudanças, para o seu controle e para auditoria interna</li>
           </ul>
         </div>
@@ -155,7 +156,7 @@
           <h3>Para quem é</h3>
           <ul class="mon-lista">
             <li>Empresas que saíram do CEIS ou do CNEP</li>
-            <li>Licitantes regulares que não querem surpresa na habilitação</li>
+            <li>Licitantes regulares que não querem surpresa no pregão</li>
             <li>Grupos empresariais com vários CNPJs</li>
             <li>Quem já passou pelo Parecer de Elegibilidade ou pelo Método R.I.S.E.</li>
           </ul>
@@ -166,31 +167,38 @@
 
   <section class="mon-faixa mon-clara" id="planos">
     <div class="mon-larg">
-      <h2>Planos</h2>
-      <p class="mon-sub">Todos têm a mesma conferência diária, os mesmos avisos e o mesmo relatório assinado. O que muda é o tamanho do grupo.</p>
+      <p class="mon-olho">Planos</p>
+      <h2>Quanto custa perder um edital por um registro que ninguém viu?</h2>
+      <p class="mon-sub">Escolha pelo número de CNPJs. Em todos os planos, você tem:</p>
+      <ul class="mon-inclui">
+        <li>Conferência todos os dias</li>
+        <li>Aviso quando algo muda</li>
+        <li>Relatório mensal assinado</li>
+        <li>Primeiro status em até 24 horas</li>
+      </ul>
       <div class="mon-planos">
         <article><h3>Avulso</h3><p class="mon-qtd">1 CNPJ</p><p class="mon-copy">Para acompanhar um único CNPJ com seriedade.</p><p class="mon-preco">R$ 147<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Avulso, 1 CNPJ">Entrar na lista</a></article>
+          <a class="mon-btn" data-plano="Avulso, 1 CNPJ" aria-label="Assinar o plano Avulso">Assinar este plano</a></article>
         <article class="mon-rec"><span class="mon-selo">Recomendado</span><h3>Essencial</h3><p class="mon-qtd">até 5 CNPJs</p><p class="mon-copy">Para grupos pequenos e empresas com filiais.</p><p class="mon-preco">R$ 397<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Essencial, até 5 CNPJs">Entrar na lista</a></article>
+          <a class="mon-btn" data-plano="Essencial, até 5 CNPJs" aria-label="Assinar o plano Essencial">Assinar este plano</a></article>
         <article><h3>Empresarial</h3><p class="mon-qtd">até 20 CNPJs</p><p class="mon-copy">O grupo inteiro num só relatório, com histórico unificado.</p><p class="mon-preco">R$ 997<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Empresarial, até 20 CNPJs">Entrar na lista</a></article>
+          <a class="mon-btn" data-plano="Empresarial, até 20 CNPJs" aria-label="Assinar o plano Empresarial">Assinar este plano</a></article>
         <article><h3>Corporativo</h3><p class="mon-qtd">até 49 CNPJs</p><p class="mon-copy">Para holdings e operações com muitas unidades.</p><p class="mon-preco">R$ 1.897<small>/mês</small></p>
-          <a class="mon-btn" data-plano="Corporativo, até 49 CNPJs">Entrar na lista</a></article>
+          <a class="mon-btn" data-plano="Corporativo, até 49 CNPJs" aria-label="Assinar o plano Corporativo">Assinar este plano</a></article>
       </div>
       <p class="mon-cond">50 CNPJs ou mais: <a data-plano="Carteira, 50 CNPJs ou mais">fale com o escritório</a>. No plano anual, você paga 10 meses e leva 12. Sem fidelidade no mensal: cancelou, não há nova cobrança.</p>
-      <div class="mon-bonus"><b>Vai contratar o Parecer de Elegibilidade?</b> Os primeiros 3 meses do Monitor já vêm incluídos para o CNPJ analisado, a partir da abertura das assinaturas. Avisamos antes do fim, e não há cobrança automática.</div>
+      <div class="mon-bonus"><b>Vai contratar o Parecer de Elegibilidade?</b> Os primeiros 3 meses do Monitor já vêm incluídos para o CNPJ analisado, contados da entrega do Parecer. Avisamos antes do fim, e não há cobrança automática.</div>
     </div>
   </section>
 
   <section class="mon-faixa mon-escura">
     <div class="mon-larg mon-rise">
-      <p class="mon-olho">Método R.I.S.E.</p>
+      <p class="mon-olho">Para quem já foi sancionado</p>
       <h2>O R.I.S.E. reconstrói a elegibilidade. <em>O Monitor cuida do que vem depois.</em></h2>
-      <p>O Monitor é a etapa de Sustentação do método em formato de assinatura. A empresa que se reabilitou continua
-        acompanhada por quem conhece o caso, para não descobrir um problema novo no meio de uma licitação.</p>
-      <p><b>Quem contrata o R.I.S.E. tem 6 meses do Monitor incluídos</b> para o CNPJ do projeto, contados da entrega ou da
-        abertura das assinaturas, o que vier depois.</p>
+      <p>O R.I.S.E. é o método do escritório para a empresa sancionada voltar a contratar com o poder público: analisa a
+        sanção, corrige o que falhou e conduz o pedido de reabilitação. Depois, o Monitor acompanha os CNPJs todos os
+        dias, para um problema novo não aparecer no meio de uma licitação.</p>
+      <p><b>Quem contrata o R.I.S.E. tem 6 meses do Monitor incluídos</b> para o CNPJ do projeto, contados da entrega.</p>
       <p><a class="mon-link" href="https://danielssouza.com/reabilitacao-de-empresas-sancionadas/">Conhecer o Método R.I.S.E.</a></p>
     </div>
   </section>
@@ -225,8 +233,8 @@
   <section class="mon-faixa mon-escura mon-fim">
     <div class="mon-larg">
       <h2>O cadastro muda sem avisar. <em>Nós avisamos.</em></h2>
-      <p class="mon-fim-sub">Nenhum valor agora. A cobrança só começa quando as assinaturas abrirem, e só se você confirmar.</p>
-      <a class="mon-btn" data-texto="Olá! Quero entrar na lista de lançamento do Monitor de Elegibilidade.">Entrar na lista de lançamento</a>
+      <p class="mon-fim-sub">Você informa os CNPJs e recebe o primeiro status em até 24 horas depois da ativação.</p>
+      <a class="mon-btn" data-texto="Olá! Quero assinar o Monitor de Elegibilidade.">Assinar agora</a>
       <p class="mon-leg">Você fala com a Clara, assistente virtual do escritório. Seus dados são usados para responder a este pedido, conforme a <a href="https://danielssouza.com/politica-de-privacidade/">Política de Privacidade</a>. Prefere e-mail? contato@danielssouza.com</p>
       <p class="mon-leg">Daniel de Souza · OAB/DF 71.124 · D'Souza Advocacia Empresarial · Brasília/DF</p>
     </div>
@@ -301,12 +309,15 @@
 .mon .mon-gratis{margin-top:8px;font-size:.9em}
 .mon .mon-gratis a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .mon .mon-aviso b{color:inherit}
-.mon .mon-par{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.mon .mon-par{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:52px;padding-top:40px;border-top:1px solid rgba(200,169,110,.32)}
 .mon .mon-fim-sub{margin-top:16px}
-.mon ol.mon-passos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px}
-.mon ol.mon-passos li{counter-increment:p;font-size:.95em}
-.mon ol.mon-passos li::before{content:counter(p);display:block;font-family:var(--serif);font-size:2.2em;line-height:1.2;color:var(--ouro);font-variant-numeric:lining-nums}
-.mon ol.mon-passos b{display:block;margin-bottom:4px}
+.mon ol.mon-passos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.mon ol.mon-passos li{counter-increment:p;font-size:.95em;border:1px solid rgba(200,169,110,.32);border-radius:4px;padding:22px 22px 24px}
+.mon ol.mon-passos li::before{content:counter(p);display:block;font-family:var(--serif);font-size:2.2em;line-height:1.2;color:var(--ouro);font-variant-numeric:lining-nums;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid rgba(200,169,110,.32)}
+.mon ol.mon-passos b{display:block;margin-bottom:6px;line-height:1.4}
+.mon ul.mon-inclui{list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:14px}
+.mon ul.mon-inclui li{position:relative;padding-left:26px;font-weight:600;color:#14120E}
+.mon ul.mon-inclui li::before{content:"";position:absolute;left:4px;top:.42em;width:7px;height:12px;border:solid var(--ouro-esc);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .mon .mon-sub{margin-top:12px}
 .mon .mon-areia{background:#EDE5D3}
 .mon ul.mon-lista{margin:14px 0 0;padding-left:1.2em;list-style:disc;display:grid;gap:8px}
@@ -348,6 +359,9 @@
   .mon{font-size:17px}
   .mon .mon-faixa{padding:52px 20px}
   .mon .mon-cards,.mon .mon-planos,.mon ol.mon-passos,.mon .mon-numero,.mon .mon-par{grid-template-columns:1fr}
+  .mon ol.mon-passos{gap:28px}
+  .mon ol.mon-passos li{border:0;padding:0}
+  .mon ol.mon-passos li::before{border:0;padding:0;margin:0}
   .mon .mon-numero{gap:14px}
   .mon .mon-acoes .mon-btn{width:100%}
 }
@@ -365,7 +379,7 @@
 
   Array.prototype.forEach.call(raiz.querySelectorAll("[data-plano],[data-texto]"), function (a) {
     var plano = a.getAttribute("data-plano");
-    var texto = a.getAttribute("data-texto") || "Olá! Quero entrar na lista de lançamento do Monitor de Elegibilidade. Plano: " + plano + ".";
+    var texto = a.getAttribute("data-texto") || "Olá! Quero assinar o Monitor de Elegibilidade. Plano: " + plano + ".";
     a.href = "https://wa.me/5561998780564?text=" + encodeURIComponent(texto);
     a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", function () { ev("clique_monitor", { plano: plano || "geral" }); });
