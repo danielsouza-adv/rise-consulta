@@ -136,7 +136,7 @@
     if (t === "inidoneidade") return "Em regra, toda a Administração Pública, de todos os entes (União, estados, DF e municípios).";
     if (t === "impedimento") {
       if (lei(s.l) === "10520") return "Sanção do pregão (Lei 10.520). O alcance é discutido; em regra, o ente que aplicou. Confirme na decisão.";
-      if (lei(s.l) === "14133") return "Em regra, só a Administração do ente que aplicou a sanção (Lei 14.133, art. 156, §4º). Com os demais entes, a empresa pode contratar.";
+      if (lei(s.l) === "14133") return "Em regra, só a Administração do ente que aplicou a sanção (Lei 14.133, art. 156, §4º).";
       if (leiLicitacao(s.l) === "13303") return "Em regra, só a empresa estatal que aplicou a sanção (Lei 13.303, art. 83, III). Confirme na decisão.";
       return "Em regra, só o ente ou a entidade que aplicou a sanção. Confirme na decisão.";
     }

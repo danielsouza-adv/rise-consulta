@@ -3,7 +3,7 @@
   Cole tudo num único widget HTML do Elementor (página em largura total, sem título do tema).
 
   Fase de lançamento: os botões levam à lista de lançamento no WhatsApp (a Clara atende). Quando as
-  assinaturas abrirem (fevereiro de 2027), trocar o aviso .mon-aviso e os textos dos botões.
+  assinaturas abrirem (fevereiro de 2027), trocar o aviso .mon-aviso, o .mon-fim-sub e os textos dos botões.
 
   O número de sanções vencidas é lido da base publicada; o que está escrito no HTML é o de 30/12/2026
   e só aparece se a leitura falhar.
@@ -28,13 +28,14 @@
         <p class="mon-lead">Acompanhamos os CNPJs da sua empresa todos os dias do ano nos cadastros que o pregoeiro
           consulta. Apareceu na base pública, você fica sabendo. E todo mês recebe um relatório assinado por advogado.</p>
         <div class="mon-acoes">
-          <a class="mon-btn" href="#planos">Ver os planos</a>
-          <a class="mon-btn mon-btn-sec" href="https://danielssouza.com/consulta-ceis-e-cnep/">Consultar meu CNPJ grátis</a>
+          <a class="mon-btn" data-texto="Olá! Quero entrar na lista de lançamento do Monitor de Elegibilidade.">Entrar na lista de fevereiro</a>
+          <a class="mon-btn mon-btn-sec" href="#relatorio">Ver um relatório</a>
         </div>
-        <p class="mon-aviso">Assinaturas a partir de fevereiro de 2027. A lista de lançamento está aberta.</p>
+        <p class="mon-aviso"><b>Nenhum valor agora.</b> As assinaturas abrem em fevereiro de 2027, e você só assina se quiser.</p>
+        <p class="mon-gratis">Quer ver como está hoje? <a href="https://danielssouza.com/consulta-ceis-e-cnep/">Consulte um CNPJ de graça</a>.</p>
       </div>
-      <figure class="mon-alerta" aria-label="Exemplo ilustrativo de aviso">
-        <figcaption>Exemplo ilustrativo</figcaption>
+      <figure class="mon-alerta mon-capa r" aria-label="Exemplo ilustrativo de aviso">
+        <figcaption><span>Exemplo ilustrativo</span><span class="mon-cor r">Vermelho</span></figcaption>
         <p class="mon-alerta-tit">Empresa Exemplo Ltda. entrou no CEIS</p>
         <dl>
           <div><dt>Sanção</dt><dd>Impedimento de licitar</dd></div>
@@ -51,11 +52,16 @@
     <div class="mon-larg mon-numero">
       <p class="mon-grande" id="mon-vencidas">521</p>
       <div>
-        <h2>sanções com data final vencida continuam no CEIS.</h2>
-        <p><b>O cadastro não se atualiza sozinho.</b> O prazo passa e o registro fica. Uma sanção nova entra, e a
-          empresa pode só descobrir na hora da habilitação. O pregoeiro consulta o cadastro, não o processo.</p>
+        <p class="mon-olho">Sanções vencidas que continuam no CEIS</p>
+        <h2>A sanção venceu. O cadastro ainda mostra.</h2>
+        <p>O pregoeiro consulta o cadastro, não o processo.</p>
         <p class="mon-fonte">Contagem do escritório sobre os dados abertos do Portal da Transparência, base de <span id="mon-base">30/12/2026</span>.</p>
       </div>
+    </div>
+    <div class="mon-larg mon-dores">
+      <div><h3>O prazo acabou. O registro, não.</h3><p>A baixa cabe ao órgão que aplicou a sanção. Se ele não faz, o registro continua à vista, e a empresa pode nem saber.</p></div>
+      <div><h3>A sanção é nova. A notícia chega no pregão.</h3><p>Órgãos, municípios e estatais registram no mesmo cadastro. Quem não acompanha pode descobrir na hora da habilitação.</p></div>
+      <div><h3>Saiu no Diário. O prazo já pode estar correndo.</h3><p>No DF, uma decisão pode ser publicada antes de chegar ao cadastro. O prazo de defesa ou recurso não espera a empresa descobrir.</p></div>
     </div>
   </section>
 
@@ -66,33 +72,63 @@
         <div><h3>CEIS e CNEP</h3><p>Registro novo, mudança de data final, prazo vencido sem baixa e saída do cadastro. As sanções aplicadas por estatais também são registradas ali.</p></div>
         <div><h3>Inidôneos do TCU</h3><p>A lista de empresas declaradas inidôneas pelo Tribunal de Contas da União.</p></div>
         <div><h3>Receita Federal</h3><p>A situação cadastral do CNPJ: ativa, suspensa, inapta ou baixada.</p></div>
-        <div class="mon-destaque"><h3>Diário Oficial do DF</h3><p>Publicações que citam o CNPJ da sua empresa. Uma decisão pode sair no Diário antes de chegar ao cadastro, e o prazo de defesa ou recurso não espera.</p></div>
+        <div class="mon-destaque"><h3>Diário Oficial do DF</h3><p>Publicações que citam o CNPJ da sua empresa. A decisão pode sair ali antes de chegar ao cadastro.</p></div>
       </div>
       <p class="mon-nota">Para quem tem contrato com o Governo do Distrito Federal, o relatório também mostra a situação do programa de integridade nas análises publicadas pela Controladoria-Geral (Lei 6.112/2018).</p>
     </div>
   </section>
 
-  <section class="mon-faixa mon-clara">
-    <div class="mon-larg mon-duas mon-topo">
+  <section class="mon-faixa mon-clara" id="relatorio">
+    <div class="mon-larg mon-duas mon-doc">
       <div>
         <p class="mon-olho">A diferença</p>
         <h2>O sistema encontra. O advogado assina.</h2>
-        <p>Ferramenta entrega dado. No Monitor, quando algo muda, o registro é lido por quem trabalha com sanção
-          administrativa: o que apareceu, até onde alcança em regra e qual é o primeiro passo.</p>
-        <p><b>Todo relatório mensal é assinado por Daniel de Souza, advogado, OAB/DF 71.124.</b> No mês sem mudança, ele
+        <p><b>Vigilância da sua elegibilidade, não um pacote de dados.</b> Quando algo muda, o registro é lido por quem
+          trabalha com sanção administrativa: o que apareceu, até onde alcança em regra e qual é o primeiro passo.</p>
+        <p>Todo relatório mensal é assinado por Daniel de Souza, advogado, OAB/DF 71.124. No mês sem mudança, ele
           atesta a conferência, com a data e as bases. No mês com mudança, traz a leitura do advogado.</p>
-        <h3 class="mon-sub3">O que você recebe</h3>
-        <ul class="mon-lista">
-          <li>Relatório mensal em PDF, com a situação de cada CNPJ e o que mudou no período</li>
-          <li>Aviso por e-mail quando algo muda, com o que mudou, a fonte e a data</li>
-          <li>Histórico das mudanças, para auditoria interna e para o seu controle</li>
-        </ul>
+        <p class="mon-toque">Toque em uma cor e veja o relatório:</p>
+        <div class="mon-sinais">
+          <button type="button" class="mon-sinal v" data-sinal="v" aria-pressed="false"><i></i><span><b>Verde.</b> Nenhum registro encontrado nas bases consultadas.</span></button>
+          <button type="button" class="mon-sinal a" data-sinal="a" aria-pressed="true"><i></i><span><b>Amarelo.</b> Há algo a conferir, como um registro vencido que continua no cadastro.</span></button>
+          <button type="button" class="mon-sinal r" data-sinal="r" aria-pressed="false"><i></i><span><b>Vermelho.</b> Há sanção vigente que restringe licitações.</span></button>
+        </div>
       </div>
-      <ul class="mon-sinais">
-        <li><i class="v"></i><span><b>Verde.</b> Nenhum registro encontrado nas bases consultadas.</span></li>
-        <li><i class="a"></i><span><b>Amarelo.</b> Há algo a conferir, como um registro vencido que continua no cadastro.</span></li>
-        <li><i class="r"></i><span><b>Vermelho.</b> Há sanção vigente que restringe licitações.</span></li>
-      </ul>
+      <div class="mon-rels" aria-live="polite">
+        <article class="mon-alerta mon-rel v" data-rel="v" hidden>
+          <p class="mon-rel-topo"><span>Relatório de elegibilidade<br>Exemplo ilustrativo</span><span class="mon-cor v">Verde</span></p>
+          <p class="mon-alerta-tit">Nenhum registro encontrado</p>
+          <dl>
+            <div><dt>CNPJ</dt><dd>00.000.000/0001-00</dd></div>
+            <div><dt>Mudanças</dt><dd>Nenhuma no período</dd></div>
+            <div><dt>Bases</dt><dd>CEIS, CNEP, TCU, Receita Federal e Diário Oficial do DF</dd></div>
+          </dl>
+          <p class="mon-leitura">Conferência automatizada, nas bases e na data indicadas. Não significa aptidão para licitar.</p>
+          <p class="mon-assina">Assinado por Daniel de Souza, OAB/DF 71.124.</p>
+        </article>
+        <article class="mon-alerta mon-rel a" data-rel="a">
+          <p class="mon-rel-topo"><span>Relatório de elegibilidade<br>Exemplo ilustrativo</span><span class="mon-cor a">Amarelo</span></p>
+          <p class="mon-alerta-tit">A data final passou, e o registro continua no CEIS</p>
+          <dl>
+            <div><dt>CNPJ</dt><dd>00.000.000/0001-00</dd></div>
+            <div><dt>Sanção</dt><dd>Impedimento de licitar</dd></div>
+            <div><dt>Data final</dt><dd>12/03/2026, vencida e ainda visível</dd></div>
+          </dl>
+          <p class="mon-leitura"><b>Leitura do advogado.</b> A baixa cabe ao órgão que aplicou a sanção. Primeiro passo: confirmar no ato punitivo se ainda há condição pendente e, se não houver, pedir a baixa.</p>
+          <p class="mon-assina">Registro lido e assinado por Daniel de Souza, OAB/DF 71.124, com base no cadastro público, sem exame do ato punitivo.</p>
+        </article>
+        <article class="mon-alerta mon-rel r" data-rel="r" hidden>
+          <p class="mon-rel-topo"><span>Relatório de elegibilidade<br>Exemplo ilustrativo</span><span class="mon-cor r">Vermelho</span></p>
+          <p class="mon-alerta-tit">Sanção vigente no CEIS</p>
+          <dl>
+            <div><dt>CNPJ</dt><dd>00.000.000/0001-00</dd></div>
+            <div><dt>Sanção</dt><dd>Impedimento de licitar, por 12 meses</dd></div>
+            <div><dt>Órgão</dt><dd>Prefeitura de Município Exemplo</dd></div>
+          </dl>
+          <p class="mon-leitura"><b>Leitura do advogado.</b> Em regra, alcança a Administração do ente que aplicou a sanção. Primeiro passo: obter a cópia do ato punitivo e conferir se ainda há prazo de recurso.</p>
+          <p class="mon-assina">Registro lido e assinado por Daniel de Souza, OAB/DF 71.124, com base no cadastro público, sem exame do ato punitivo.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -105,20 +141,33 @@
         <li><b>Nós conferimos todos os dias.</b> Inclusive em fins de semana e feriados.</li>
         <li><b>Você só é interrompido quando algo muda.</b> E recebe, todo mês, o relatório assinado.</li>
       </ol>
-      <h3 class="mon-sub3">Para quem é</h3>
-      <ul class="mon-lista mon-lista-2">
-        <li>Empresas que saíram do CEIS ou do CNEP</li>
-        <li>Licitantes regulares que querem acompanhar a própria situação</li>
-        <li>Grupos empresariais com vários CNPJs</li>
-        <li>Quem já passou pelo Parecer de Elegibilidade ou pelo Método R.I.S.E.</li>
-      </ul>
+      <div class="mon-par">
+        <div>
+          <h3>O que você recebe</h3>
+          <ul class="mon-lista">
+            <li>Relatório mensal em PDF, com a cor e a situação de cada CNPJ</li>
+            <li>Aviso por e-mail quando algo muda. Ele traz o fato, a fonte e a data, não uma oferta</li>
+            <li>Leitura assinada pelo advogado sobre cada mudança</li>
+            <li>Histórico das mudanças, para o seu controle e para auditoria interna</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Para quem é</h3>
+          <ul class="mon-lista">
+            <li>Empresas que saíram do CEIS ou do CNEP</li>
+            <li>Licitantes regulares que não querem surpresa na habilitação</li>
+            <li>Grupos empresariais com vários CNPJs</li>
+            <li>Quem já passou pelo Parecer de Elegibilidade ou pelo Método R.I.S.E.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="mon-faixa mon-clara" id="planos">
     <div class="mon-larg">
       <h2>Planos</h2>
-      <p class="mon-sub">Todos incluem a conferência diária, os avisos e o relatório mensal assinado. O que muda é a quantidade de CNPJs.</p>
+      <p class="mon-sub">Todos têm a mesma conferência diária, os mesmos avisos e o mesmo relatório assinado. O que muda é o tamanho do grupo.</p>
       <div class="mon-planos">
         <article><h3>Avulso</h3><p class="mon-qtd">1 CNPJ</p><p class="mon-copy">Para acompanhar um único CNPJ com seriedade.</p><p class="mon-preco">R$ 147<small>/mês</small></p>
           <a class="mon-btn" data-plano="Avulso, 1 CNPJ">Entrar na lista</a></article>
@@ -130,7 +179,7 @@
           <a class="mon-btn" data-plano="Corporativo, até 49 CNPJs">Entrar na lista</a></article>
       </div>
       <p class="mon-cond">50 CNPJs ou mais: <a data-plano="Carteira, 50 CNPJs ou mais">fale com o escritório</a>. No plano anual, você paga 10 meses e leva 12. Sem fidelidade no mensal: cancelou, não há nova cobrança.</p>
-      <div class="mon-bonus"><b>Vai contratar o Parecer de Elegibilidade?</b> Os primeiros 3 meses do Monitor já vêm incluídos para o CNPJ analisado, a partir da abertura das assinaturas.</div>
+      <div class="mon-bonus"><b>Vai contratar o Parecer de Elegibilidade?</b> Os primeiros 3 meses do Monitor já vêm incluídos para o CNPJ analisado, a partir da abertura das assinaturas. Avisamos antes do fim, e não há cobrança automática.</div>
     </div>
   </section>
 
@@ -162,11 +211,12 @@
 
   <section class="mon-faixa mon-clara">
     <div class="mon-larg mon-faq">
-      <h2>Perguntas frequentes</h2>
+      <h2>Perguntas que mudam a decisão</h2>
       <details><summary>Em quanto tempo sou avisado?</summary><p>Conferimos as bases todos os dias. O aviso sai depois que o registro aparece na base pública. Entre a decisão do órgão e o lançamento no cadastro pode haver um intervalo, e esse tempo não depende de nós. Por isso também acompanhamos o Diário Oficial do DF.</p></details>
       <details><summary>O relatório serve como prova em licitação?</summary><p>Ele não substitui os documentos do edital nem a consulta que o próprio órgão faz. Serve como registro interno: mostra o que foi conferido, em que data e em quais bases.</p></details>
       <details><summary>E se aparecer uma sanção?</summary><p>Você recebe o aviso com o que apareceu, a fonte e a data. O alcance, em regra, e o primeiro passo vêm depois, na leitura assinada pelo advogado, feita com base no registro público. A análise do ato punitivo e do processo é outro trabalho, feito no Parecer de Elegibilidade ou na defesa, com proposta própria.</p></details>
       <details><summary>O sinal verde quer dizer que posso licitar?</summary><p>Quer dizer que nada foi encontrado nas bases consultadas naquela data. A habilitação também depende de certidões e de outros cadastros, que o Monitor não acompanha.</p></details>
+      <details><summary>O que fica de fora?</summary><p>A análise do ato punitivo e do processo, ações judiciais, protestos, dívida ativa e certidões. Fornecedores e parceiros são outro serviço, a Verificação de Parceiros.</p></details>
       <details><summary>Já existe um aviso gratuito. Qual é a diferença?</summary><p>O gratuito acompanha 1 CNPJ por pessoa no CEIS, no CNEP e no TCU, por e-mail. O Monitor acrescenta a Receita, o Diário Oficial do DF, mais CNPJs e o relatório assinado.</p></details>
       <details><summary>Posso cancelar quando quiser?</summary><p>Sim. No plano mensal, o acompanhamento segue até o fim do período já pago e não há nova cobrança.</p></details>
     </div>
@@ -175,6 +225,7 @@
   <section class="mon-faixa mon-escura mon-fim">
     <div class="mon-larg">
       <h2>O cadastro muda sem avisar. <em>Nós avisamos.</em></h2>
+      <p class="mon-fim-sub">Nenhum valor agora. A cobrança só começa quando as assinaturas abrirem, e só se você confirmar.</p>
       <a class="mon-btn" data-texto="Olá! Quero entrar na lista de lançamento do Monitor de Elegibilidade.">Entrar na lista de lançamento</a>
       <p class="mon-leg">Você fala com a Clara, assistente virtual do escritório. Seus dados são usados para responder a este pedido, conforme a <a href="https://danielssouza.com/politica-de-privacidade/">Política de Privacidade</a>. Prefere e-mail? contato@danielssouza.com</p>
       <p class="mon-leg">Daniel de Souza · OAB/DF 71.124 · D'Souza Advocacia Empresarial · Brasília/DF</p>
@@ -227,20 +278,39 @@
 .mon .mon-cards p{margin-top:10px;font-size:.92em;line-height:1.55}
 .mon .mon-cards .mon-destaque{background:rgba(200,169,110,.14);border-color:var(--ouro)}
 .mon .mon-nota{margin-top:26px;padding-left:16px;border-left:2px solid var(--ouro);font-size:.95em}
-.mon ul.mon-sinais{list-style:none;display:grid;gap:16px}
-.mon ul.mon-sinais li{display:grid;grid-template-columns:16px 1fr;gap:14px;font-size:.95em;line-height:1.5}
-.mon .mon-sinais i{width:16px;height:16px;border-radius:50%;margin-top:5px}
-.mon .mon-sinais .v{background:#2E7D4F}.mon .mon-sinais .a{background:#D9A21B}.mon .mon-sinais .r{background:#B3342B}
+.mon .v{--cor:#2E7D4F;--cor-tx:#fff}.mon .a{--cor:#F2B70F;--cor-tx:#14120E}.mon .r{--cor:#B3342B;--cor-tx:#fff}
+.mon .mon-cor{display:inline-block;flex:none;padding:5px 14px;border-radius:999px;background:var(--cor);color:var(--cor-tx);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.02em;text-transform:none}
+.mon .mon-alerta figcaption,.mon .mon-rel-topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mon .mon-rel-topo{font-size:.75em;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;color:#6B6353}
+.mon .mon-rel{background:#fff;border:1px solid #DDD5C4;border-top:6px solid var(--cor);box-shadow:0 10px 30px rgba(20,18,14,.08)}
+.mon .mon-capa{border-top:6px solid var(--cor)}
+.mon .mon-rel[hidden]{display:none}
+.mon .mon-leitura{margin-top:14px;padding:14px 16px;background:var(--papel);border-left:4px solid var(--cor);font-size:.88em;line-height:1.55}
+.mon .mon-duas .mon-assina{margin-top:14px;font-size:.82em;line-height:1.5;font-style:italic;color:#5B5445}
+.mon .mon-doc{grid-template-columns:1.1fr .9fr;align-items:start}
+.mon .mon-duas .mon-toque{margin-top:26px;font-size:.88em;color:#5B5445}
+.mon .mon-sinais{display:grid;gap:10px;margin-top:12px}
+.mon button.mon-sinal{display:grid;grid-template-columns:16px 1fr;gap:14px;width:100%;padding:13px 16px;border:1px solid #DDD5C4;border-radius:4px;background:transparent;color:#33302A;font:inherit;font-size:.92em;line-height:1.5;letter-spacing:0;text-align:left;text-transform:none;white-space:normal;cursor:pointer}
+.mon button.mon-sinal:hover,.mon button.mon-sinal:focus{background:#fff;color:#33302A}
+.mon button.mon-sinal[aria-pressed=true]{background:#fff;border-color:var(--cor);box-shadow:inset 0 0 0 1px var(--cor)}
+.mon button.mon-sinal:focus-visible{outline:2px solid var(--ouro-esc);outline-offset:3px}
+.mon .mon-sinal i{width:16px;height:16px;border-radius:50%;margin-top:4px;background:var(--cor)}
+.mon .mon-dores{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:52px}
+.mon .mon-dores>div{border-top:2px solid var(--ouro);padding-top:18px}
+.mon .mon-dores p{margin-top:10px;font-size:.95em}
+.mon .mon-gratis{margin-top:8px;font-size:.9em}
+.mon .mon-gratis a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.mon .mon-aviso b{color:inherit}
+.mon .mon-par{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.mon .mon-fim-sub{margin-top:16px}
 .mon ol.mon-passos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px}
 .mon ol.mon-passos li{counter-increment:p;font-size:.95em}
 .mon ol.mon-passos li::before{content:counter(p);display:block;font-family:var(--serif);font-size:2.2em;line-height:1.2;color:var(--ouro);font-variant-numeric:lining-nums}
 .mon ol.mon-passos b{display:block;margin-bottom:4px}
 .mon .mon-sub{margin-top:12px}
 .mon .mon-areia{background:#EDE5D3}
-.mon .mon-sub3{margin-top:34px}
 .mon ul.mon-lista{margin:14px 0 0;padding-left:1.2em;list-style:disc;display:grid;gap:8px}
 .mon ul.mon-lista li::marker{color:var(--ouro)}
-.mon ul.mon-lista-2{grid-template-columns:1fr 1fr;column-gap:48px}
 @media (min-width:900px){.mon .mon-copy{min-height:4.5em}}
 .mon .mon-copy{margin-top:10px;font-size:.88em;line-height:1.5;color:#5B5445}
 .mon .mon-rise{max-width:860px;text-align:center}
@@ -271,13 +341,13 @@
 @media (max-width:960px){
   .mon .mon-cards,.mon .mon-planos,.mon ol.mon-passos{grid-template-columns:1fr 1fr}
   .mon .mon-planos{row-gap:30px}
-  .mon .mon-duas{grid-template-columns:1fr;gap:36px}
+  .mon .mon-duas,.mon .mon-dores{grid-template-columns:1fr;gap:36px}
+  .mon .mon-dores{gap:28px;margin-top:40px}
 }
 @media (max-width:600px){
   .mon{font-size:17px}
   .mon .mon-faixa{padding:52px 20px}
-  .mon .mon-cards,.mon .mon-planos,.mon ol.mon-passos,.mon .mon-numero{grid-template-columns:1fr}
-  .mon ul.mon-lista-2{grid-template-columns:1fr}
+  .mon .mon-cards,.mon .mon-planos,.mon ol.mon-passos,.mon .mon-numero,.mon .mon-par{grid-template-columns:1fr}
   .mon .mon-numero{gap:14px}
   .mon .mon-acoes .mon-btn{width:100%}
 }
@@ -299,6 +369,17 @@
     a.href = "https://wa.me/5561998780564?text=" + encodeURIComponent(texto);
     a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", function () { ev("clique_monitor", { plano: plano || "geral" }); });
+  });
+
+  /* As três cores do relatório de exemplo. Sem script, fica o amarelo. */
+  var sinais = raiz.querySelectorAll("[data-sinal]"), rels = raiz.querySelectorAll("[data-rel]");
+  Array.prototype.forEach.call(sinais, function (b) {
+    b.addEventListener("click", function () {
+      var cor = b.getAttribute("data-sinal");
+      Array.prototype.forEach.call(sinais, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      Array.prototype.forEach.call(rels, function (x) { x.hidden = x.getAttribute("data-rel") !== cor; });
+      ev("ver_relatorio_exemplo", { cor: cor });
+    });
   });
 
   /* O número do dia, da mesma base da consulta. Sem resposta, fica o que está no HTML, com a data dele. */
