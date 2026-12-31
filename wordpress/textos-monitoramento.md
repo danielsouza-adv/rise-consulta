@@ -104,9 +104,10 @@ Existe por três motivos práticos, nenhum deles de consentimento:
 
 O principal. Chega quando um CNPJ monitorado passa a ter registro.
 
-É uma má notícia, e o texto trata assim: diz o que apareceu, o que aquilo
-alcança, e qual é o próximo passo concreto. **Não oferece serviço.** Quem
-precisar vai perguntar.
+É uma má notícia, e o texto trata assim: diz só o fato, com a fonte e a data.
+**Não diz o alcance, não orienta o próximo passo e não oferece serviço.**
+Alcance e orientação não saem sem leitura do advogado (decisão do Daniel em
+30/12/2026).
 
 **Assunto:** `{empresa ou CNPJ}` entrou no `{CEIS|CNEP}` *(ou "entrou na lista de inidôneos do TCU")*
 
@@ -119,35 +120,16 @@ precisar vai perguntar.
 > Vigência: `{início}` a `{fim}` *(ou "sem data final registrada")*
 > Processo: `{processo}`
 >
-> **O que isso alcança.** `{alcance}`
->
 > Encontramos este registro na conferência de `{data}`, feita sobre os dados
 > públicos do Portal da Transparência e do TCU. A data em que o órgão registrou pode
 > ser anterior.
 >
-> O documento que decide o resto é o ato punitivo: é nele que estão o
-> fundamento, o alcance real e as condições fixadas. Se você ainda não tem
-> cópia, peça ao órgão sancionador.
+> Este aviso informa o que apareceu no cadastro. O alcance da sanção no caso
+> concreto depende do ato punitivo, que fica com o órgão sancionador.
 >
 > Para parar de acompanhar este CNPJ, responda esta mensagem.
 >
 > D'Souza Advocacia Empresarial
-
-### A linha do alcance
-
-Preenchida conforme a sanção, com o mesmo texto que a página da consulta já
-usa:
-
-**No backend, a linha sai da função `alcance()` de `site/consulta-rise.js`**, a mesma da
-página. A tabela abaixo é um resumo: se divergir da página, vale a página.
-
-| Sanção | Texto |
-| --- | --- |
-| Impedimento (Lei 14.133) | Em regra, vale perante o ente federativo que aplicou a sanção, não perante toda a Administração. |
-| Suspensão (Lei 8.666, art. 87, III) | Em regra, só o órgão ou a entidade que aplicou a sanção. |
-| Inidoneidade (Lei 14.133 ou Lei 8.666) | Alcança a Administração direta e indireta de todos os entes federativos. |
-| Inidoneidade do TCU (Lei 8.443, art. 46) | Declaração do TCU (Lei 8.443, art. 46): licitações da Administração Pública Federal. O TCU entende que alcança também licitações de estados e municípios com recursos federais. Confirme no acórdão. |
-| Outro registro | Verifique o alcance no ato punitivo: ele varia conforme o fundamento. |
 
 ### Quando for CNPJ de terceiro
 
@@ -158,8 +140,6 @@ contratar:
 > `{nome}`, um CNPJ que você acompanha passou a ter registro.
 >
 > `{bloco de dados, igual}`
->
-> **O que isso alcança.** `{alcance}`
 >
 > Se houver contrato em curso ou licitação em andamento com esta empresa, o
 > registro pode afetar a habilitação dela. A verificação de regularidade é
@@ -222,7 +202,7 @@ descadastro automático. Quando houver, o texto passa a ser:
 
 Campos citados acima, para quem for implementar: `nome`, `cnpj`, `empresa`,
 `cadastro`, `tipo`, `orgao`, `esfera`, `inicio`, `fim`, `processo`,
-`alcance`, `data` (a da conferência), `n` (quantidade de CNPJs) e
+`data` (a da conferência), `n` (quantidade de CNPJs) e
 `proprio|terceiro`.
 
 Quando um campo não vier, a linha inteira sai do e-mail — melhor faltar a
