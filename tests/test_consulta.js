@@ -341,3 +341,10 @@ test("inidoneidade do TCU (Lei 8.443): alcance federal, sem reabilitação do ar
   assert.strictEqual(c.excesso({ ...s, f: "2033-02-21" }, t).max, 5);
   assert.match(c.veredito([]).t, /TCU/);
 });
+
+test("oferta do Monitor: sai em todo resultado, depois das outras ofertas, e o clique é medido", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../site/consulta-rise.js"), "utf8");
+  const m = src.slice(src.indexOf("function mostrar(c, emp)"));
+  assert.ok(m.indexOf("h += htmlMonitor(semSancao);") > m.indexOf("Receba este resultado"));
+  assert.match(m, /evento\("clique_monitor"/);
+});

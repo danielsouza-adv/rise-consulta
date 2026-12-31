@@ -552,6 +552,11 @@
     ".rc-mon textarea:focus{outline:none;border-color:var(--rc-gold)}",
     ".rc-cap-ok{font-size:1em;color:var(--rc-grn)}",
     ".rc-cap-ok b{display:block;font-family:var(--rc-serif);font-size:1.188em;margin-bottom:4px}",
+    /* Monitor pago: filete dourado e fundo branco, para não disputar com a chamada preta nem com o formulário */
+    ".rc-moni{margin:22px 0;padding:22px 24px;border:1px solid var(--rc-gold);border-left-width:3px;background:#fff}",
+    ".rc-moni .rc-moni-olho{font-size:0.875em;font-weight:600;color:var(--rc-goldtx)}",
+    ".rc-moni strong{display:block;margin-top:4px;font-family:var(--rc-serif);font-weight:600;font-size:1.25em;line-height:1.3;color:var(--rc-ink)}",
+    ".rc-moni > p{margin-top:8px;max-width:72ch}.rc-moni .rc-btn{margin-top:16px}",
     ".rc-aviso{padding:14px 32px 18px;font-size:0.7em;line-height:1.5;color:var(--rc-mut);opacity:.8}",
 
     "@media (max-width:560px){.rc{margin:20px auto}.rc-topo{padding:24px 20px 22px}.rc h3.rc-tit{font-size:1.438em}.rc-res{padding:22px 20px 4px}",
@@ -684,6 +689,17 @@
       });
     });
 
+    /* Oferta do Monitor pago, em todo resultado e sempre por último: com sanção, o caminho principal é a análise do caso */
+    function htmlMonitor(limpo) {
+      return '<div class="rc-moni"><p class="rc-moni-olho">Monitor de Elegibilidade</p><strong>' +
+        (limpo ? 'A sua empresa conferida todos os dias, com relatório assinado por advogado.' : 'Saiba da próxima mudança quando ela aparecer na base pública.') + '</strong>' +
+        '<p>' + (limpo ? 'Além do CEIS, do CNEP e do TCU, conferimos a situação na Receita Federal e as publicações do Diário Oficial do DF que citam o CNPJ.'
+          : 'Conferimos o CNPJ todos os dias no CEIS, no CNEP, no TCU, na Receita Federal e no Diário Oficial do DF: registro novo, data que muda, baixa que sai.') +
+        ' Todo mês, você recebe um relatório assinado.</p>' +
+        '<p class="rc-moni-preco">A partir de <b>R$ 147 por mês</b>, para 1 CNPJ. Planos para filiais e grupos.</p>' +
+        '<a class="rc-btn rc-moni-link" href="' + MONITOR + '" target="_blank" rel="noopener">Conhecer o Monitor</a></div>';
+    }
+
     function mostrar(c, emp) {
       var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
       var lista = emp ? emp.s : [], vencidas = (emp && emp.v) || [];
@@ -731,7 +747,6 @@
           '<p class="rc-cap-leg">Gratuito. Usamos seu e-mail para esses avisos, para um resumo mensal, que pode apresentar ' +
           'serviços do escritório, e para o que você marcar acima, conforme a nossa <a href="' + esc(politica) + '" target="_blank" rel="noopener">Política de ' +
           'Privacidade</a>. Você cancela quando quiser.</p>' +
-          '<p class="rc-cap-leg">Tem filiais ou outras empresas no grupo? Conheça o <a href="' + MONITOR + '" target="_blank" rel="noopener">Monitor de Elegibilidade</a>.</p>' +
           '<p class="rc-msg" role="alert"></p></form>';
       } else if (temForm && (lista.length || vencidas.length)) {
         h += '<form class="rc-cap"><strong>' + (whatsRes ? 'Receba este resultado' : 'Receba este resultado por e-mail') + '</strong>' +
@@ -757,6 +772,7 @@
           'Você pode pedir a exclusão quando quiser.</p>' +
           '<p class="rc-msg" role="alert"></p></form>';
       }
+      h += htmlMonitor(semSancao);
       res.innerHTML = h;
       var form = res.querySelector(".rc-cap");
       var ts = form && form.querySelector(".rc-ts") ? turnstile(form.querySelector(".rc-ts"), chaveTs) : null;
@@ -853,6 +869,8 @@
         registros: lista.length, tipos: lista.map(function (s) { return tipo(s.c); }),
         vencidas: vencidas.length, tiposVencidas: vencidas.map(function (s) { return tipo(s.c); }) } })); } catch (e) {}
       var wr = res.querySelector(".rc-cap-whats");
+      var mo = res.querySelector(".rc-moni-link");
+      if (mo) mo.addEventListener("click", function () { evento("clique_monitor", { resultado: lista.length ? "com_sancao" : vencidas.length ? "sem_baixa" : "sem_sancao" }); });
       if (wr) wr.addEventListener("click", function () { evento("clique_whatsapp_resultado", {}); });
       Array.prototype.forEach.call(res.querySelectorAll("[data-baixa]"), function (a) {
         a.addEventListener("click", function () {
