@@ -251,6 +251,8 @@
 .mon *,.mon *::before,.mon *::after{box-sizing:border-box}
 .mon :where(p,h1,h2,h3,ol,ul,li,dl,dt,dd,figure,figcaption){margin:0;padding:0}
 .mon .mon-faixa{padding:76px 24px}
+/* o menu do site fica por cima da pagina: 129px no computador, 110px no celular */
+.mon .mon-hero{padding-top:196px}
 .mon .mon-larg{max-width:1140px;margin:0 auto}
 .mon .mon-escura{background:#000;color:rgba(255,255,255,.8)}
 .mon .mon-clara{background:var(--papel);color:#33302A}
@@ -381,6 +383,7 @@
 @media (max-width:600px){
   .mon{font-size:17px}
   .mon .mon-faixa{padding:52px 20px}
+  .mon .mon-hero{padding-top:158px}
   .mon .mon-cards,.mon .mon-planos,.mon ol.mon-passos,.mon .mon-numero,.mon .mon-par{grid-template-columns:1fr}
   .mon ol.mon-passos{gap:28px}
   .mon ol.mon-passos li{border:0;padding:0}
