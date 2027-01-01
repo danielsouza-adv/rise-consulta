@@ -49,6 +49,9 @@
     var a = e === "aceito" ? "granted" : "denied";
     gtag("consent", "update", { ad_storage: a, ad_user_data: a, ad_personalization: a });
     gtag("set", "ads_data_redaction", a !== "granted");
+    // A tela de compra (monitor.danielssouza.com) não enxerga o localStorage: a escolha segue num cookie do domínio,
+    // lido só pelo servidor ao medir a contratação (rise-leads, src/medicao.js). Em outros domínios, o navegador ignora.
+    try { document.cookie = "dsouza_anuncios=" + (a === "granted" ? "sim" : "nao") + ";domain=.danielssouza.com;path=/;max-age=31536000;secure;samesite=lax"; } catch (x) {}
     if (a === "granted" && pixel && !pixelCarregado) {
       pixelCarregado = true;
       var s = document.createElement("script");
